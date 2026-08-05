@@ -35,6 +35,36 @@
     });
   });
 
+  // Service areas city search
+  (function initAreasSearch() {
+    const input = document.getElementById("areas-search");
+    const items = document.querySelectorAll("[data-area-item]");
+    const empty = document.getElementById("areas-empty");
+    const countEl = document.getElementById("areas-count");
+    if (!input || !items.length) return;
+
+    function filter() {
+      const q = (input.value || "").trim().toLowerCase();
+      let visible = 0;
+      items.forEach(function (el) {
+        const name = (el.getAttribute("data-area-name") || "").toLowerCase();
+        const show = !q || name.indexOf(q) !== -1;
+        el.classList.toggle("hidden", !show);
+        if (show) visible += 1;
+      });
+      if (empty) empty.classList.toggle("hidden", visible > 0);
+      if (countEl) {
+        countEl.textContent =
+          visible === items.length
+            ? items.length + " cities"
+            : visible + " of " + items.length;
+      }
+    }
+
+    input.addEventListener("input", filter);
+    filter();
+  })();
+
   // Gallery lightbox
   (function initGalleryLightbox() {
     const items = Array.prototype.slice.call(
