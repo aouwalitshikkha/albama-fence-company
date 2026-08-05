@@ -6,7 +6,7 @@
     <title>Custom Fencing Solutions | Alabama Fence Company</title>
     <meta
       name="description"
-      content="Custom fence installation in Alabama. Free estimates, quality materials, professional install. Single service detail template for dynamic use later."
+      content="Custom fence installation in Alabama. Free estimates. Service detail template with CKEditor-ready article body."
     />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
@@ -20,6 +20,7 @@
       }
     </style>
     <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/ckeditor-content.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,7 +29,6 @@
     />
   </head>
   <body class="bg-stone-50 text-slate-900 antialiased">
-    <!-- Top bar -->
     <div class="bg-brand-dark text-white text-sm">
       <div
         class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2"
@@ -45,7 +45,6 @@
       </div>
     </div>
 
-    <!-- Header -->
     <header class="sticky top-0 z-50 border-b border-stone-200 bg-white/95 backdrop-blur">
       <div
         class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3"
@@ -66,10 +65,7 @@
           <a data-nav href="index.html" class="text-sm font-medium text-slate-700 hover:text-brand"
             >Home</a
           >
-          <a
-            data-nav
-            href="services.html"
-            class="text-sm font-semibold text-orange-500"
+          <a data-nav href="services.html" class="text-sm font-semibold text-orange-500"
             >Services</a
           >
           <a data-nav href="gallery.html" class="text-sm font-medium text-slate-700 hover:text-brand"
@@ -159,37 +155,29 @@
               <li aria-hidden="true">/</li>
               <li><a href="services.html" class="hover:text-brand">Services</a></li>
               <li aria-hidden="true">/</li>
-              <!-- dynamic: service title -->
               <li class="font-medium text-brand">Custom Fencing</li>
             </ol>
           </nav>
         </div>
       </div>
 
-      <!--
-        SERVICE DETAIL TEMPLATE (dynamic later)
-        Fields: title, location, short_desc, phone, trust badges, form
-      -->
+      <!-- ========== 1. HERO ========== -->
       <section class="ph-hero relative text-white">
         <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
           <div>
-            <!-- dynamic: title -->
             <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">
               Custom Fence Installation
             </h1>
-            <!-- dynamic: location -->
             <p class="mt-2 text-lg font-semibold text-brand-light">Huntsville, AL &amp; Nearby</p>
-            <!-- dynamic: trust badges (or site-wide defaults) -->
             <ul class="mt-5 flex flex-wrap gap-2 text-xs font-semibold sm:text-sm">
               <li class="rounded-full bg-white/15 px-3 py-1.5">1-Year Warranty</li>
               <li class="rounded-full bg-white/15 px-3 py-1.5">Financing Available</li>
               <li class="rounded-full bg-white/15 px-3 py-1.5">Military Discount</li>
               <li class="rounded-full bg-white/15 px-3 py-1.5">Free Estimates</li>
             </ul>
-            <!-- dynamic: short_desc -->
             <p class="mt-5 max-w-xl text-lg text-white/85">
               Fence solutions tailored to your property, style, and budget. Quality materials and
-              professional installation. (Placeholder for CMS content.)
+              professional installation.
             </p>
             <div class="mt-8 flex flex-wrap gap-3">
               <a
@@ -205,7 +193,6 @@
             </div>
           </div>
 
-          <!-- Lead form — no long service list (page is already one service) -->
           <div
             id="service-estimate"
             class="rounded-2xl bg-white p-6 text-slate-900 shadow-xl sm:p-8"
@@ -213,7 +200,6 @@
             <h2 class="text-xl font-bold text-brand">Request Estimate</h2>
             <p class="mt-1 text-sm text-slate-500">Demo form — no data is submitted.</p>
             <form data-demo-form class="mt-6 space-y-4" action="#" method="post">
-              <!-- hidden service id for dynamic later -->
               <input type="hidden" name="service" value="custom-fencing" />
               <div>
                 <label class="mb-1 block text-sm font-medium" for="sd-name">Name</label>
@@ -268,86 +254,129 @@
         </div>
       </section>
 
-      <!-- Intro (dynamic: body + bullet list) -->
-      <section class="bg-white border-b border-stone-200">
+      <!-- ========== 2. ARTICLE (CKEditor body) ========== -->
+      <!--
+        Dynamic: render CMS/CKEditor HTML inside .ck-content
+        CSS: css/ckeditor-content.css
+      -->
+      <section class="border-b border-stone-200 bg-white">
         <div class="mx-auto max-w-7xl px-4 py-14 lg:py-16">
-          <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
-            <div>
-              <h2 class="text-2xl font-extrabold text-brand sm:text-3xl">
-                Custom Fencing for Your Property
-              </h2>
-              <p class="mt-4 text-slate-600 leading-relaxed">
-                Looking for a fence that fits your yard, style, and budget? We design and install
-                fencing tailored to your needs — privacy, security, and curb appeal. Every property
-                is different, so we keep the process simple: estimate, plan, install.
+          <article class="ck-content article-content mx-auto">
+            <!-- SAMPLE CKEditor output — replace with {!! $service->body !!} later -->
+            <h2>Custom Fencing for Your Unique Property</h2>
+            <p>
+              Looking for a fence that&rsquo;s as unique as your property? Alabama Fence Company
+              specializes in custom fencing solutions tailored to your specific needs and
+              preferences. We understand that every property is different, and that&rsquo;s why we
+              offer options that suit your style, security requirements, and budget.
+            </p>
+            <p>
+              Built on quality materials, local expertise, and a commitment to customer
+              satisfaction, we deliver solutions designed to last.
+              <a href="#service-estimate">Request an estimate</a> to start your project today.
+            </p>
+
+            <h3>What we can build for you</h3>
+            <ul>
+              <li>Wood fences</li>
+              <li>Vinyl fencing</li>
+              <li>Aluminum fences</li>
+              <li>Chain link fences</li>
+              <li>Privacy fences</li>
+              <li>Decorative &amp; security options</li>
+            </ul>
+
+            <h3>Why custom fencing?</h3>
+            <p>
+              With custom fencing, you&rsquo;re not limited to off-the-shelf solutions. We work with
+              you on materials, height, layout, and gate placement so the fence matches your home
+              and land. The result is a perimeter that boosts curb appeal while delivering the
+              privacy and protection you need.
+            </p>
+
+            <blockquote>
+              <p>
+                A fence is more than a boundary — it&rsquo;s an investment in comfort, privacy, and
+                visual appeal. We treat every install with the same attention from first call to
+                final walkthrough.
               </p>
-              <p class="mt-3 text-slate-600 leading-relaxed">
-                Built with quality materials and local experience. Request an estimate to start
-                your project. (Placeholder CMS body text.)
-              </p>
-              <a
-                href="#service-estimate"
-                class="mt-6 inline-block text-sm font-semibold text-accent hover:text-accent-hover"
-                >Request an estimate →</a
-              >
-            </div>
-            <div class="ph-img min-h-72 rounded-2xl" data-label="Service hero image"></div>
-          </div>
+            </blockquote>
+
+            <h3>Our design &amp; install process</h3>
+            <p>
+              Every project begins with a consultation to learn about your property and goals. From
+              there we plan materials and layout, then our crew installs with precision. Before
+              completion we walk the job with you so strength, stability, and finish meet our
+              standards.
+            </p>
+            <ol>
+              <li>Consultation and free estimate</li>
+              <li>Custom plan and material selection</li>
+              <li>Professional installation</li>
+              <li>Final inspection and walkthrough</li>
+            </ol>
+
+            <p>
+              <strong>Ready to start?</strong> Call
+              <a href="tel:+12055550199">(205) 555-0199</a> or use the form above. Serving Huntsville,
+              Madison, and surrounding Alabama communities.
+            </p>
+          </article>
         </div>
       </section>
 
-      <!-- Benefits (dynamic: list OR reuse site defaults) -->
+      <!-- ========== 3. BEST FOR ========== -->
       <section class="mx-auto max-w-7xl px-4 py-14 lg:py-16">
-        <h2 class="text-2xl font-extrabold text-brand sm:text-3xl">Why You Might Need This</h2>
+        <h2 class="text-2xl font-extrabold text-brand sm:text-3xl">Best For</h2>
         <p class="mt-2 max-w-2xl text-slate-600">
-          Common reasons customers request custom fencing. (Placeholder bullets for CMS.)
+          When this service is the right fit. (Can stay fixed or come from a short CMS list.)
         </p>
         <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <li class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <p class="font-bold text-brand">Privacy &amp; security</p>
+            <p class="font-bold text-brand">Backyard privacy</p>
             <p class="mt-2 text-sm text-slate-600">
-              Define your space and keep family, pets, and property protected.
+              Secluded outdoor living and neighbor screening.
             </p>
           </li>
           <li class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <p class="font-bold text-brand">Curb appeal</p>
+            <p class="font-bold text-brand">Property boundaries</p>
             <p class="mt-2 text-sm text-slate-600">
-              Match your home’s style and boost outdoor living value.
-            </p>
-          </li>
-          <li class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <p class="font-bold text-brand">Property lines</p>
-            <p class="mt-2 text-sm text-slate-600">
-              Clear boundaries for yards, driveways, and shared lots.
+              Clear lines for homes, driveways, and shared lots.
             </p>
           </li>
           <li class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
             <p class="font-bold text-brand">Pets &amp; kids</p>
             <p class="mt-2 text-sm text-slate-600">
-              Safe, contained outdoor areas for everyday use.
+              Safe, contained yards for everyday use.
+            </p>
+          </li>
+          <li class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+            <p class="font-bold text-brand">Curb appeal</p>
+            <p class="mt-2 text-sm text-slate-600">
+              Styles that match your home and landscape.
+            </p>
+          </li>
+          <li class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+            <p class="font-bold text-brand">Security needs</p>
+            <p class="mt-2 text-sm text-slate-600">
+              Stronger perimeters for homes and small commercial lots.
             </p>
           </li>
           <li class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
             <p class="font-bold text-brand">Unique layouts</p>
             <p class="mt-2 text-sm text-slate-600">
-              Slopes, corners, and custom gates designed for your site.
-            </p>
-          </li>
-          <li class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <p class="font-bold text-brand">Long-term value</p>
-            <p class="mt-2 text-sm text-slate-600">
-              Materials and install quality built for Alabama weather.
+              Slopes, corners, and custom gate placements.
             </p>
           </li>
         </ul>
       </section>
 
-      <!-- Why choose us (site-wide — not per-service DB rows) -->
+      <!-- ========== 4. WHY CHOOSE US ========== -->
       <section class="bg-brand text-white">
         <div class="mx-auto max-w-7xl px-4 py-14 lg:py-16">
           <h2 class="text-2xl font-extrabold sm:text-3xl">Why Choose Us</h2>
           <p class="mt-2 max-w-2xl text-white/80">
-            Trust points shared across the site — no need for extra DB options per service.
+            Site-wide trust points — same on every service page (no extra DB fields required).
           </p>
           <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <div class="rounded-2xl bg-white/10 p-6">
@@ -378,7 +407,7 @@
         </div>
       </section>
 
-      <!-- Process (site-wide fixed steps) -->
+      <!-- ========== 5. PROCESS ========== -->
       <section class="border-b border-stone-200 bg-white">
         <div class="mx-auto max-w-7xl px-4 py-14 lg:py-16">
           <h2 class="text-center text-2xl font-extrabold text-brand sm:text-3xl">
@@ -390,16 +419,16 @@
                 class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
                 >1</span
               >
-              <h3 class="mt-4 font-bold text-brand">Consultation</h3>
-              <p class="mt-2 text-sm text-slate-600">Share goals, style ideas, and budget.</p>
+              <h3 class="mt-4 font-bold text-brand">Request Estimate</h3>
+              <p class="mt-2 text-sm text-slate-600">Form or phone — free quote.</p>
             </li>
             <li class="rounded-2xl border border-stone-200 p-6 text-center">
               <span
                 class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
                 >2</span
               >
-              <h3 class="mt-4 font-bold text-brand">Plan &amp; Quote</h3>
-              <p class="mt-2 text-sm text-slate-600">Layout, materials, and free estimate.</p>
+              <h3 class="mt-4 font-bold text-brand">Site Visit</h3>
+              <p class="mt-2 text-sm text-slate-600">Measure, materials, and plan.</p>
             </li>
             <li class="rounded-2xl border border-stone-200 p-6 text-center">
               <span
@@ -407,7 +436,7 @@
                 >3</span
               >
               <h3 class="mt-4 font-bold text-brand">Install</h3>
-              <p class="mt-2 text-sm text-slate-600">Professional crew and quality materials.</p>
+              <p class="mt-2 text-sm text-slate-600">Professional crew and materials.</p>
             </li>
             <li class="rounded-2xl border border-stone-200 p-6 text-center">
               <span
@@ -415,123 +444,13 @@
                 >4</span
               >
               <h3 class="mt-4 font-bold text-brand">Walkthrough</h3>
-              <p class="mt-2 text-sm text-slate-600">Final check so you’re happy with the result.</p>
+              <p class="mt-2 text-sm text-slate-600">Final check with you on site.</p>
             </li>
           </ol>
         </div>
       </section>
 
-      <!-- Project photos (dynamic gallery for this service, or empty) -->
-      <section class="mx-auto max-w-7xl px-4 py-14 lg:py-16">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-brand sm:text-3xl">Project Photos</h2>
-            <p class="mt-2 text-slate-600">Placeholder images — swap from CMS media later.</p>
-          </div>
-          <a
-            href="gallery.html"
-            class="text-sm font-semibold text-accent hover:text-accent-hover"
-            >View full gallery →</a
-          >
-        </div>
-        <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div class="ph-img aspect-square rounded-xl" data-label="Photo 1"></div>
-          <div class="ph-img aspect-square rounded-xl" data-label="Photo 2"></div>
-          <div class="ph-img aspect-square rounded-xl" data-label="Photo 3"></div>
-          <div class="ph-img aspect-square rounded-xl" data-label="Photo 4"></div>
-        </div>
-      </section>
-
-      <!-- FAQ (optional CMS field; keep few) -->
-      <section class="border-y border-stone-200 bg-white">
-        <div class="mx-auto max-w-3xl px-4 py-14 lg:py-16">
-          <h2 class="text-center text-2xl font-extrabold text-brand sm:text-3xl">
-            Frequently Asked Questions
-          </h2>
-          <div class="mt-8 space-y-3">
-            <details
-              class="group rounded-2xl border border-stone-200 bg-stone-50 p-5 open:bg-white open:shadow-sm"
-            >
-              <summary
-                class="cursor-pointer list-none font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
-              >
-                <span class="flex items-center justify-between gap-4">
-                  How long does installation take?
-                  <span class="text-accent text-lg leading-none">+</span>
-                </span>
-              </summary>
-              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-                Most residential jobs take about one to three days, depending on length, terrain,
-                and materials. (Placeholder.)
-              </p>
-            </details>
-            <details
-              class="group rounded-2xl border border-stone-200 bg-stone-50 p-5 open:bg-white open:shadow-sm"
-            >
-              <summary
-                class="cursor-pointer list-none font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
-              >
-                <span class="flex items-center justify-between gap-4">
-                  Do you offer free estimates?
-                  <span class="text-accent text-lg leading-none">+</span>
-                </span>
-              </summary>
-              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-                Yes. Use the form on this page or call
-                <a href="tel:+12055550199" class="font-semibold text-accent">(205) 555-0199</a>.
-              </p>
-            </details>
-            <details
-              class="group rounded-2xl border border-stone-200 bg-stone-50 p-5 open:bg-white open:shadow-sm"
-            >
-              <summary
-                class="cursor-pointer list-none font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
-              >
-                <span class="flex items-center justify-between gap-4">
-                  What warranty do you provide?
-                  <span class="text-accent text-lg leading-none">+</span>
-                </span>
-              </summary>
-              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-                1-year workmanship warranty on this demo site. Material warranties follow the
-                manufacturer. (Placeholder.)
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <!-- Military / financing strip (site-wide promo) -->
-      <section class="bg-stone-100">
-        <div class="mx-auto grid max-w-7xl gap-6 px-4 py-12 sm:grid-cols-2">
-          <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-            <h3 class="text-lg font-bold text-brand">Military Discount</h3>
-            <p class="mt-2 text-sm text-slate-600">
-              We honor military personnel with a discount. Mention when scheduling. (Placeholder
-              offer.)
-            </p>
-            <a
-              href="tel:+12055550199"
-              class="mt-4 inline-block text-sm font-semibold text-accent hover:text-accent-hover"
-              >Call (205) 555-0199</a
-            >
-          </div>
-          <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-            <h3 class="text-lg font-bold text-brand">Financing Available</h3>
-            <p class="mt-2 text-sm text-slate-600">
-              Flexible options so you can get the fence you need. Ask for details with your
-              estimate.
-            </p>
-            <a
-              href="#service-estimate"
-              class="mt-4 inline-block text-sm font-semibold text-accent hover:text-accent-hover"
-              >Request estimate →</a
-            >
-          </div>
-        </div>
-      </section>
-
-      <!-- Bottom CTA -->
+      <!-- ========== 6. BOTTOM CTA ========== -->
       <section class="bg-accent">
         <div
           class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:flex-row sm:items-center"
