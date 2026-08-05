@@ -264,7 +264,6 @@ def seo_block(page: str, meta: dict) -> str:
     ld = build_ld(page, meta)
 
     article_extra = ""
-    twitter_extra = ""
     if og_type == "article":
         if meta.get("published"):
             article_extra += (
@@ -277,18 +276,6 @@ def seo_block(page: str, meta: dict) -> str:
         article_extra += (
             '\n    <meta property="article:publisher" content="https://www.facebook.com/" />'
         )
-        if meta.get("reading"):
-            twitter_extra = f"""
-    <meta name="twitter:label1" content="Written by" />
-    <meta name="twitter:data1" content="{AUTHOR}" />
-    <meta name="twitter:label2" content="Est. reading time" />
-    <meta name="twitter:data2" content="{meta["reading"]}" />"""
-
-    rss = ""
-    if page in ("blog.html", "blog-detail.html", "index.html"):
-        rss = f"""
-    <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} Blog Feed" href="{SITE}/blog.html" />"""
-
     return f"""    <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -330,12 +317,7 @@ def seo_block(page: str, meta: dict) -> str:
     <meta name="twitter:description" content="{desc}" />
     <meta name="twitter:image" content="{OG_IMAGE}" />
     <meta name="twitter:site" content="@alabamafenceco" />
-    <meta name="twitter:creator" content="@alabamafenceco" />{twitter_extra}
-
-    <!-- Structured data -->
-    <script type="application/ld+json">
-{ld}
-    </script>
+    <meta name="twitter:creator" content="@alabamafenceco" />
 
     <!-- Performance hints -->
     <link rel="dns-prefetch" href="//cdn.jsdelivr.net" />
@@ -343,7 +325,7 @@ def seo_block(page: str, meta: dict) -> str:
     <link rel="dns-prefetch" href="//fonts.gstatic.com" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />{rss}
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 """
 
 

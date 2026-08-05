@@ -1,8 +1,6 @@
 """
 Convert full-page templates into extends base.html with:
-  - {% block seo_head %}  (Primary SEO + OG + Twitter + JSON-LD — unchanged)
-  - {% block extra_head %} (page-only extras e.g. alternate RSS)
-  - {% block extra_css %}  (e.g. ckeditor-content.css)
+  - {% block seo_head %}  (SEO meta + optional page CSS e.g. ckeditor)
   - {% block content %}    (inner main markup only)
 """
 from __future__ import annotations
@@ -15,9 +13,9 @@ SKIP = {"base.html"}
 
 
 def extract(html: str) -> dict[str, str]:
-    # SEO block: Primary SEO through structured-data script (inclusive)
+    # SEO block: Primary SEO through Twitter / RSS / page CSS before performance
     seo_m = re.search(
-        r"(<!-- Primary SEO -->.*?</script>\s*)",
+        r"(<!-- Primary SEO -->.*?)(?=\n\s*<!-- Performance|</head>)",
         html,
         flags=re.DOTALL,
     )
@@ -26,21 +24,6 @@ def extract(html: str) -> dict[str, str]:
 
     seo_head = seo_m.group(1).rstrip() + "\n"
 
-    # alternate RSS (page-specific)
-    alt_m = re.search(
-        r'(<link rel="alternate" type="application/rss\+xml"[^>]*>\s*)',
-        html,
-    )
-    extra_head = (alt_m.group(1).rstrip() + "\n") if alt_m else ""
-
-    # ckeditor css
-    ck_m = re.search(
-        r"(<link rel=\"stylesheet\" href=\"\{% static 'css/ckeditor-content\.css' %\}\" />\s*)",
-        html,
-    )
-    extra_css = (ck_m.group(1).rstrip() + "\n") if ck_m else ""
-
-    # main inner content
     main_m = re.search(r"<main>\s*(.*?)\s*</main>", html, flags=re.DOTALL)
     if not main_m:
         raise ValueError("main not found")
@@ -48,43 +31,26 @@ def extract(html: str) -> dict[str, str]:
 
     return {
         "seo_head": seo_head,
-        "extra_head": extra_head,
-        "extra_css": extra_css,
         "content": content,
     }
 
 
 def build_child(parts: dict[str, str]) -> str:
-    lines = [
-        "{% extends \"base.html\" %}",
-        "{% load static %}",
-        "",
-        "{% block seo_head %}",
-        parts["seo_head"].rstrip(),
-        "{% endblock %}",
-        "",
-    ]
-    if parts["extra_head"].strip():
-        lines += [
-            "{% block extra_head %}",
-            parts["extra_head"].rstrip(),
+    return "\n".join(
+        [
+            '{% extends "base.html" %}',
+            "{% load static %}",
+            "",
+            "{% block seo_head %}",
+            parts["seo_head"].rstrip(),
+            "{% endblock %}",
+            "",
+            "{% block content %}",
+            parts["content"].rstrip(),
             "{% endblock %}",
             "",
         ]
-    if parts["extra_css"].strip():
-        lines += [
-            "{% block extra_css %}",
-            parts["extra_css"].rstrip(),
-            "{% endblock %}",
-            "",
-        ]
-    lines += [
-        "{% block content %}",
-        parts["content"].rstrip(),
-        "{% endblock %}",
-        "",
-    ]
-    return "\n".join(lines)
+    )
 
 
 def main() -> None:
