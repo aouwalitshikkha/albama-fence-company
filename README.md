@@ -24,7 +24,28 @@ All content is **placeholder**. Text logo. Demo phone: **(205) 555-0199**.
 - Plain HTML pages
 - Tailwind CSS v4 via CDN (`@tailwindcss/browser`)
 - Small `css/site.css` + `js/main.js` for menu, year, demo form
+- SEO head tags on every page (canonical, Open Graph, Twitter, JSON-LD)
 - No build step required for this phase
+
+### SEO / head tags
+
+Each page includes relevant tags from [important SEO head tags](https://github.com/aouwalitshikkha/important-tags-for-seo-in-html-head/blob/main/main.html):
+
+- charset, X-UA-Compatible, viewport
+- favicon / apple-touch-icon / webmanifest / theme-color
+- title, description, author, robots, canonical
+- Open Graph + Twitter Card
+- JSON-LD structured data (business, WebPage, Service, BlogPosting, ContactPage)
+- dns-prefetch / preconnect
+- RSS alternate on home + blog pages
+
+Regenerate heads after content changes:
+
+```bash
+python scripts/inject_seo_heads.py
+```
+
+Replace `assets/og-default.jpg` with a real 1200×630 social share image when available (path is already referenced in meta tags).
 
 ## View locally
 
