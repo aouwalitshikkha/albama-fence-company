@@ -48,76 +48,7 @@
             class="rounded-2xl bg-white p-6 text-slate-900 shadow-xl sm:p-8"
           >
             <h2 class="text-xl font-bold text-brand">Request a Free Estimate</h2>
-            <p class="mt-1 text-sm text-slate-500">Demo form — no data is submitted.</p>
-            <form data-demo-form class="mt-6 space-y-4" action="#" method="post">
-              <div>
-                <label class="mb-1 block text-sm font-medium" for="faq-hero-name">Name</label>
-                <input
-                  id="faq-hero-name"
-                  name="name"
-                  required
-                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  placeholder="Your name"
-                />
-              </div>
-              <div class="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label class="mb-1 block text-sm font-medium" for="faq-hero-phone">Phone</label>
-                  <input
-                    id="faq-hero-phone"
-                    name="phone"
-                    type="tel"
-                    required
-                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                    placeholder="(205) 555-0000"
-                  />
-                </div>
-                <div>
-                  <label class="mb-1 block text-sm font-medium" for="faq-hero-email">Email</label>
-                  <input
-                    id="faq-hero-email"
-                    name="email"
-                    type="email"
-                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                    placeholder="you@email.com"
-                  />
-                </div>
-              </div>
-              <div>
-                <label class="mb-1 block text-sm font-medium" for="faq-hero-service">Service</label>
-                <select
-                  id="faq-hero-service"
-                  name="service"
-                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                >
-                  <option value="">Select a service…</option>
-                  <option>Wood fencing</option>
-                  <option>Vinyl fencing</option>
-                  <option>Chain link</option>
-                  <option>Aluminum</option>
-                  <option>Gates</option>
-                  <option>Repair</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div>
-                <label class="mb-1 block text-sm font-medium" for="faq-hero-message">Message</label>
-                <textarea
-                  id="faq-hero-message"
-                  name="message"
-                  rows="3"
-                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  placeholder="Project details (placeholder)"
-                ></textarea>
-              </div>
-              <button
-                type="submit"
-                class="w-full rounded-lg bg-accent py-3 text-sm font-bold text-white hover:bg-accent-hover"
-              >
-                Submit Request
-              </button>
-              <p data-form-note class="hidden text-sm font-medium text-brand"></p>
-            </form>
+{% include "includes/estimate_form.html" %}
           </div>
         </div>
       </section>

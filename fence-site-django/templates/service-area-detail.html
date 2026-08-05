@@ -81,59 +81,7 @@
             class="rounded-2xl bg-white p-6 text-slate-900 shadow-xl sm:p-8"
           >
             <h2 class="text-xl font-bold text-brand">Free Estimate in Huntsville</h2>
-            <p class="mt-1 text-sm text-slate-500">Demo form — no data is submitted.</p>
-            <form data-demo-form class="mt-6 space-y-4" action="#" method="post">
-              <input type="hidden" name="city" value="huntsville" />
-              <input type="hidden" name="city_label" value="Huntsville, AL" />
-              <div>
-                <label class="mb-1 block text-sm font-medium" for="area-name">Name</label>
-                <input
-                  id="area-name"
-                  name="name"
-                  required
-                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  placeholder="Your name"
-                />
-              </div>
-              <div>
-                <label class="mb-1 block text-sm font-medium" for="area-phone">Phone</label>
-                <input
-                  id="area-phone"
-                  name="phone"
-                  type="tel"
-                  required
-                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  placeholder="(205) 555-0000"
-                />
-              </div>
-              <div>
-                <label class="mb-1 block text-sm font-medium" for="area-email">Email</label>
-                <input
-                  id="area-email"
-                  name="email"
-                  type="email"
-                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  placeholder="you@email.com"
-                />
-              </div>
-              <div>
-                <label class="mb-1 block text-sm font-medium" for="area-message">Message</label>
-                <textarea
-                  id="area-message"
-                  name="message"
-                  rows="3"
-                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  placeholder="Project details for your Huntsville property..."
-                ></textarea>
-              </div>
-              <button
-                type="submit"
-                class="w-full rounded-lg bg-accent py-3 text-sm font-bold text-white hover:bg-accent-hover"
-              >
-                Submit Request
-              </button>
-              <p data-form-note class="hidden text-sm font-medium text-brand"></p>
-            </form>
+{% include "includes/estimate_form.html" %}
           </div>
         </div>
       </section>

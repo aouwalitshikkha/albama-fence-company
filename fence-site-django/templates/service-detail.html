@@ -67,58 +67,7 @@
             class="rounded-2xl bg-white p-6 text-slate-900 shadow-xl sm:p-8"
           >
             <h2 class="text-xl font-bold text-brand">Request Estimate</h2>
-            <p class="mt-1 text-sm text-slate-500">Demo form — no data is submitted.</p>
-            <form data-demo-form class="mt-6 space-y-4" action="#" method="post">
-              <input type="hidden" name="service" value="custom-fencing" />
-              <div>
-                <label class="mb-1 block text-sm font-medium" for="sd-name">Name</label>
-                <input
-                  id="sd-name"
-                  name="name"
-                  required
-                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  placeholder="Your name"
-                />
-              </div>
-              <div>
-                <label class="mb-1 block text-sm font-medium" for="sd-phone">Phone</label>
-                <input
-                  id="sd-phone"
-                  name="phone"
-                  type="tel"
-                  required
-                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  placeholder="(205) 555-0000"
-                />
-              </div>
-              <div>
-                <label class="mb-1 block text-sm font-medium" for="sd-email">Email</label>
-                <input
-                  id="sd-email"
-                  name="email"
-                  type="email"
-                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  placeholder="you@email.com"
-                />
-              </div>
-              <div>
-                <label class="mb-1 block text-sm font-medium" for="sd-message">Message</label>
-                <textarea
-                  id="sd-message"
-                  name="message"
-                  rows="3"
-                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  placeholder="Tell us about your project..."
-                ></textarea>
-              </div>
-              <button
-                type="submit"
-                class="w-full rounded-lg bg-accent py-3 text-sm font-bold text-white hover:bg-accent-hover"
-              >
-                Submit Request
-              </button>
-              <p data-form-note class="hidden text-sm font-medium text-brand"></p>
-            </form>
+{% include "includes/estimate_form.html" %}
           </div>
         </div>
       </section>

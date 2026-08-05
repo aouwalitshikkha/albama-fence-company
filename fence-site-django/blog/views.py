@@ -1,5 +1,7 @@
 from django.views.generic import DetailView, ListView
 
+from static_page.views import EstimateFormMixin
+
 from .models import Category, Post
 
 
@@ -8,13 +10,14 @@ def published_posts_qs():
     return Post.objects.filter(status=Post.Status.PUBLISHED).select_related("category")
 
 
-class BlogHomeView(ListView):
+class BlogHomeView(EstimateFormMixin, ListView):
     """Blog listing page — /blog/"""
 
     model = Post
     template_name = "blog.html"
     context_object_name = "posts"
     paginate_by = 9
+    estimate_form_prefix = "blog"
 
     def get_queryset(self):
         qs = published_posts_qs()
@@ -41,7 +44,6 @@ class BlogDetailView(DetailView):
     slug_url_kwarg = "slug"
 
     def get_queryset(self):
-        # Staff can preview drafts via admin; public only sees published
         qs = Post.objects.select_related("category")
         if self.request.user.is_staff:
             return qs

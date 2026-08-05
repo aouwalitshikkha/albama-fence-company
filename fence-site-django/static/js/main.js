@@ -34,19 +34,7 @@
     });
   })();
 
-  // Demo form handler
-  document.querySelectorAll("[data-demo-form]").forEach(function (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const note = form.querySelector("[data-form-note]");
-      if (note) {
-        note.classList.remove("hidden");
-        note.textContent =
-          "Thanks! This is a demo form — no data was sent. Connect a backend later.";
-      }
-      form.reset();
-    });
-  });
+  // Estimate forms submit to Django (POST) — no client-side intercept.
 
   // Service areas city search
   (function initAreasSearch() {
