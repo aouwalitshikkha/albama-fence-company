@@ -357,19 +357,19 @@
                 backend yet.
               </p>
               <form data-demo-form class="mt-6 space-y-4" action="#" method="post">
+                <div>
+                  <label class="mb-1 block text-sm font-medium" for="name">Name</label>
+                  <input
+                    id="name"
+                    name="name"
+                    required
+                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                    placeholder="Your name"
+                  />
+                </div>
                 <div class="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label class="mb-1 block text-sm font-medium" for="name">Full name *</label>
-                    <input
-                      id="name"
-                      name="name"
-                      required
-                      class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                      placeholder="Your name"
-                    />
-                  </div>
-                  <div>
-                    <label class="mb-1 block text-sm font-medium" for="phone">Phone *</label>
+                    <label class="mb-1 block text-sm font-medium" for="phone">Phone</label>
                     <input
                       id="phone"
                       name="phone"
@@ -379,8 +379,6 @@
                       placeholder="(205) 555-0000"
                     />
                   </div>
-                </div>
-                <div class="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label class="mb-1 block text-sm font-medium" for="email">Email</label>
                     <input
@@ -391,45 +389,39 @@
                       placeholder="you@email.com"
                     />
                   </div>
-                  <div>
-                    <label class="mb-1 block text-sm font-medium" for="city">City</label>
-                    <input
-                      id="city"
-                      name="city"
-                      class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                      placeholder="Huntsville"
-                    />
-                  </div>
                 </div>
                 <div>
-                  <label class="mb-1 block text-sm font-medium" for="service">Service needed</label>
+                  <label class="mb-1 block text-sm font-medium" for="service">Service</label>
                   <select
                     id="service"
                     name="service"
                     class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
                   >
-                    <option value="">Select…</option>
-                    <option>New fence installation</option>
-                    <option>Fence repair</option>
+                    <option value="">Select a service…</option>
+                    <option>Wood fencing</option>
+                    <option>Vinyl fencing</option>
+                    <option>Chain link</option>
+                    <option>Aluminum</option>
                     <option>Gates</option>
+                    <option>Repair</option>
                     <option>Other</option>
                   </select>
                 </div>
                 <div>
-                  <label class="mb-1 block text-sm font-medium" for="message">Project details</label>
+                  <label class="mb-1 block text-sm font-medium" for="message">Message</label>
                   <textarea
                     id="message"
                     name="message"
-                    rows="5"
+                    rows="3"
                     class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                    placeholder="Tell us about your project, fence type, or any questions…"
+                    placeholder="Project details (placeholder)"
                   ></textarea>
                 </div>
                 <button
                   type="submit"
-                  class="w-full rounded-lg bg-accent py-3.5 text-sm font-bold text-white hover:bg-accent-hover sm:w-auto sm:px-10"
+                  class="w-full rounded-lg bg-accent py-3 text-sm font-bold text-white hover:bg-accent-hover"
                 >
-                  Submit Estimate Request
+                  Submit Request
                 </button>
                 <p data-form-note class="hidden text-sm font-medium text-brand"></p>
               </form>
