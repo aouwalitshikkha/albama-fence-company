@@ -1,0 +1,9 @@
+{
+  "name": "alabamafencecompany",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Alabama Fence Company — static HTML template (placeholder content)",
+  "scripts": {
+    "start": "npx --yes serve . -p 3000"
+  }
+}

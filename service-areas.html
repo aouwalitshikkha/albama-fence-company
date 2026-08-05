@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service Areas | Alabama Fence Company</title>
+    <meta
+      name="description"
+      content="Fence installation service areas across Alabama — placeholder city list for Huntsville, Madison, and more."
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-brand: #1b4332;
+        --color-brand-dark: #0d1b12;
+        --color-brand-light: #d8f3dc;
+        --color-accent: #e85d04;
+        --color-accent-hover: #dc2f02;
+        --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+    </style>
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-stone-50 text-slate-900 antialiased">
+    <div class="bg-brand-dark text-white text-sm">
+      <div
+        class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2"
+      >
+        <p class="text-white/90">
+          Serving Alabama · Free Estimates · Licensed &amp; Insured
+          <span class="text-white/50">(placeholder)</span>
+        </p>
+        <a
+          href="tel:+12055550199"
+          class="font-semibold text-orange-400 hover:text-orange-300"
+          >(205) 555-0199</a
+        >
+      </div>
+    </div>
+
+    <header class="sticky top-0 z-50 border-b border-stone-200 bg-white/95 backdrop-blur">
+      <div
+        class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="flex items-center gap-2 shrink-0">
+          <span
+            class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand text-sm font-extrabold text-white"
+            >AFC</span
+          >
+          <span class="leading-tight">
+            <span class="block text-base font-extrabold tracking-tight text-brand"
+              >Alabama Fence Company</span
+            >
+            <span class="block text-xs text-slate-500">Text Logo · Demo</span>
+          </span>
+        </a>
+        <nav class="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          <a data-nav href="index.html" class="text-sm font-medium text-slate-700 hover:text-brand"
+            >Home</a
+          >
+          <a data-nav href="services.html" class="text-sm font-medium text-slate-700 hover:text-brand"
+            >Services</a
+          >
+          <a data-nav href="gallery.html" class="text-sm font-medium text-slate-700 hover:text-brand"
+            >Gallery</a
+          >
+          <a
+            data-nav
+            href="service-areas.html"
+            class="text-sm font-medium text-slate-700 hover:text-brand"
+            >Service Areas</a
+          >
+          <a data-nav href="about.html" class="text-sm font-medium text-slate-700 hover:text-brand"
+            >About</a
+          >
+          <a data-nav href="contact.html" class="text-sm font-medium text-slate-700 hover:text-brand"
+            >Contact</a
+          >
+        </nav>
+        <div class="hidden items-center gap-3 sm:flex">
+          <a
+            href="tel:+12055550199"
+            class="text-sm font-semibold text-brand hover:text-brand-dark"
+            >(205) 555-0199</a
+          >
+          <a
+            href="contact.html"
+            class="rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-accent-hover"
+            >Free Estimate</a
+          >
+        </div>
+        <button
+          id="nav-toggle"
+          type="button"
+          class="inline-flex items-center justify-center rounded-lg border border-stone-200 p-2 lg:hidden"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden border-t border-stone-200 bg-white lg:hidden">
+        <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3" aria-label="Mobile">
+          <a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >Home</a
+          >
+          <a href="services.html" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >Services</a
+          >
+          <a href="gallery.html" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >Gallery</a
+          >
+          <a
+            href="service-areas.html"
+            class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >Service Areas</a
+          >
+          <a href="about.html" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >About</a
+          >
+          <a href="contact.html" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >Contact</a
+          >
+          <a
+            href="contact.html"
+            class="mt-2 rounded-lg bg-accent px-3 py-2.5 text-center text-sm font-bold text-white"
+            >Free Estimate</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="border-b border-stone-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-12">
+          <p class="text-sm font-semibold uppercase tracking-wide text-accent">Locations</p>
+          <h1 class="mt-2 text-4xl font-extrabold tracking-tight text-brand">
+            Areas We Serve
+          </h1>
+          <p class="mt-4 max-w-2xl text-lg text-slate-600">
+            Clean city list for local SEO — not hundreds of thin pages. Expand dynamically later
+            if needed.
+          </p>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-16">
+        <div class="grid gap-10 lg:grid-cols-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-brand">North Alabama (placeholder)</h2>
+            <ul
+              class="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-sm font-medium text-slate-700 sm:grid-cols-3"
+            >
+              <li>Huntsville</li>
+              <li>Madison</li>
+              <li>Decatur</li>
+              <li>Athens</li>
+              <li>Cullman</li>
+              <li>Florence</li>
+              <li>Muscle Shoals</li>
+              <li>Hartselle</li>
+              <li>Guntersville</li>
+              <li>Scottsboro</li>
+              <li>Albertville</li>
+              <li>Harvest</li>
+              <li>Hazel Green</li>
+              <li>Owens Cross Roads</li>
+              <li>New Market</li>
+              <li>Toney</li>
+              <li>Priceville</li>
+              <li>Redstone Arsenal</li>
+            </ul>
+            <p class="mt-6 text-sm text-slate-500">
+              Don’t see your city? Call us — we may still serve your area.
+            </p>
+            <a
+              href="contact.html"
+              class="mt-4 inline-block rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-white hover:bg-accent-hover"
+              >Check Availability</a
+            >
+          </div>
+          <div class="ph-img min-h-80 rounded-2xl" data-label="Service area map"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-brand-dark text-white">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p class="text-lg font-extrabold">Alabama Fence Company</p>
+          <p class="mt-2 text-sm text-white/70">
+            Text logo demo site for alabamafencecompany.com. All content is placeholder.
+          </p>
+        </div>
+        <div>
+          <p class="text-sm font-bold uppercase tracking-wide text-white/50">Pages</p>
+          <ul class="mt-3 space-y-2 text-sm text-white/85">
+            <li><a class="hover:text-orange-300" href="services.html">Services</a></li>
+            <li><a class="hover:text-orange-300" href="gallery.html">Gallery</a></li>
+            <li><a class="hover:text-orange-300" href="service-areas.html">Service Areas</a></li>
+            <li><a class="hover:text-orange-300" href="about.html">About</a></li>
+            <li><a class="hover:text-orange-300" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-bold uppercase tracking-wide text-white/50">Contact</p>
+          <ul class="mt-3 space-y-2 text-sm text-white/85">
+            <li>
+              <a class="hover:text-orange-300" href="tel:+12055550199">(205) 555-0199</a>
+            </li>
+            <li>
+              <a class="hover:text-orange-300" href="mailto:info@alabamafencecompany.com"
+                >info@alabamafencecompany.com</a
+              >
+            </li>
+            <li>123 Placeholder Rd<br />Huntsville, AL 35801</li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-bold uppercase tracking-wide text-white/50">Hours</p>
+          <ul class="mt-3 space-y-2 text-sm text-white/85">
+            <li>Mon–Sat: 8:00 am – 6:00 pm</li>
+            <li>Sunday: Closed</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 py-4 text-center text-xs text-white/50">
+        © <span id="year"></span> Alabama Fence Company. Demo / placeholder website.
+      </div>
+    </footer>
+
+    <div
+      class="fixed inset-x-0 bottom-0 z-50 flex border-t border-stone-200 bg-white p-2 shadow-lg md:hidden"
+    >
+      <a
+        href="tel:+12055550199"
+        class="flex flex-1 items-center justify-center rounded-lg bg-brand py-3 text-sm font-bold text-white"
+        >Call</a
+      >
+      <a
+        href="contact.html"
+        class="ml-2 flex flex-1 items-center justify-center rounded-lg bg-accent py-3 text-sm font-bold text-white"
+        >Free Quote</a
+      >
+    </div>
+    <script src="js/main.js"></script>
+  </body>
+</html>

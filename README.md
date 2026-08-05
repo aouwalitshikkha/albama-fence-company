@@ -1,0 +1,39 @@
+# Alabama Fence Company — HTML Template
+
+Static multi-page HTML site for **alabamafencecompany.com**.
+
+All content is **placeholder**. Text logo. Demo phone: **(205) 555-0199**.
+
+## Pages (lean set)
+
+| File | Purpose |
+|------|---------|
+| `index.html` | Home — hero, estimate form, services preview, trust, gallery teaser |
+| `services.html` | All services on **one** page (no per-category URLs yet) |
+| `gallery.html` | Project photo placeholders |
+| `service-areas.html` | City list for local SEO |
+| `about.html` | Company story placeholders |
+| `contact.html` | Free estimate form + contact info |
+
+## Stack (HTML-only phase)
+
+- Plain HTML pages
+- Tailwind CSS v4 via CDN (`@tailwindcss/browser`)
+- Small `css/site.css` + `js/main.js` for menu, year, demo form
+- No build step required for this phase
+
+## View locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+npx serve .
+```
+
+## Later (dynamic)
+
+This layout is intentionally simple so you can convert pages into CMS/templates and generate service or city pages dynamically.
+
+## Git
+
+Always commit changes. Initial scaffold is committed as the HTML-only baseline.
