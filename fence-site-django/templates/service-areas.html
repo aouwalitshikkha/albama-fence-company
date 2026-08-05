@@ -1,0 +1,1030 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block seo_head %}
+<!-- Primary SEO -->
+    <title>Service Areas | Alabama Fence Company</title>
+    <meta name="description" content="Fence installation serving Huntsville, Madison, Decatur, Athens, and North Alabama. Free estimates." />
+    <meta name="author" content="Alabama Fence Company" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <link rel="canonical" href="https://alabamafencecompany.com/service-areas.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Service Areas | Alabama Fence Company" />
+    <meta property="og:description" content="Fence installation serving Huntsville, Madison, Decatur, Athens, and North Alabama. Free estimates." />
+    <meta property="og:url" content="https://alabamafencecompany.com/service-areas.html" />
+    <meta property="og:site_name" content="Alabama Fence Company" />
+    <meta property="og:image" content="https://alabamafencecompany.com/assets/og-default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alabama Fence Company" />
+    <meta property="og:image:type" content="image/jpeg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Service Areas | Alabama Fence Company" />
+    <meta name="twitter:description" content="Fence installation serving Huntsville, Madison, Decatur, Athens, and North Alabama. Free estimates." />
+    <meta name="twitter:image" content="https://alabamafencecompany.com/assets/og-default.jpg" />
+    <meta name="twitter:site" content="@alabamafenceco" />
+    <meta name="twitter:creator" content="@alabamafenceco" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Service Areas | Alabama Fence Company",
+  "description": "Fence installation serving Huntsville, Madison, Decatur, Athens, and North Alabama. Free estimates.",
+  "url": "https://alabamafencecompany.com/service-areas.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Alabama Fence Company",
+    "url": "https://alabamafencecompany.com"
+  }
+}
+    </script>
+{% endblock %}
+
+{% block content %}
+<!-- Hero + estimate form -->
+      <section class="ph-hero relative text-white">
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-brand-light">
+              Local fence contractor
+            </p>
+            <h1 class="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
+              Fence Installation Across North Alabama
+            </h1>
+            <p class="mt-4 max-w-2xl text-lg text-white/85">
+              Proudly serving Huntsville, Madison, Decatur, Athens, and surrounding communities.
+              Free estimates · Residential &amp; commercial. (Placeholder coverage.)
+            </p>
+            <ul class="mt-6 flex flex-wrap gap-2 text-xs font-semibold sm:text-sm">
+              <li class="rounded-full bg-white/15 px-3 py-1.5">Free Estimates</li>
+              <li class="rounded-full bg-white/15 px-3 py-1.5">Same-week quotes</li>
+              <li class="rounded-full bg-white/15 px-3 py-1.5">Licensed &amp; insured</li>
+            </ul>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#areas-estimate"
+                class="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-accent-hover"
+                >Get Free Estimate</a
+              >
+              <a
+                href="tel:+12055550199"
+                class="rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20"
+                >Call (205) 555-0199</a
+              >
+            </div>
+          </div>
+
+          <div
+            id="areas-estimate"
+            class="rounded-2xl bg-white p-6 text-slate-900 shadow-xl sm:p-8"
+          >
+            <h2 class="text-xl font-bold text-brand">Request a Free Estimate</h2>
+            <p class="mt-1 text-sm text-slate-500">Demo form — no data is submitted.</p>
+            <form data-demo-form class="mt-6 space-y-4" action="#" method="post">
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="areas-hero-name">Name</label>
+                <input
+                  id="areas-hero-name"
+                  name="name"
+                  required
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="Your name"
+                />
+              </div>
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="areas-hero-phone">Phone</label>
+                <input
+                  id="areas-hero-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="(205) 555-0000"
+                />
+              </div>
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="areas-hero-email">Email</label>
+                <input
+                  id="areas-hero-email"
+                  name="email"
+                  type="email"
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="you@email.com"
+                />
+              </div>
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="areas-hero-city">City</label>
+                <input
+                  id="areas-hero-city"
+                  name="city"
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="e.g. Huntsville"
+                />
+              </div>
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="areas-hero-message"
+                  >Message</label
+                >
+                <textarea
+                  id="areas-hero-message"
+                  name="message"
+                  rows="3"
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="Project details (placeholder)"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full rounded-lg bg-accent py-3 text-sm font-bold text-white hover:bg-accent-hover"
+              >
+                Submit Request
+              </button>
+              <p data-form-note class="hidden text-sm font-medium text-brand"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Intro + map -->
+      <section class="border-b border-stone-200 bg-white">
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center lg:py-16">
+          <div>
+            <h2 class="text-2xl font-extrabold text-brand sm:text-3xl">
+              Where We Work
+            </h2>
+            <p class="mt-4 text-slate-600 leading-relaxed">
+              We install and repair fences for homeowners and businesses across North Alabama. One
+              clean service-area page keeps things simple for visitors and for your CMS later —
+              list cities here instead of dozens of thin city pages.
+            </p>
+            <p class="mt-3 text-slate-600 leading-relaxed">
+              Not sure if we cover your neighborhood? Call or request an estimate — if we can
+              help, we will.
+            </p>
+            <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+              <div class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <p class="text-xl font-extrabold text-brand">18+</p>
+                <p class="mt-1 text-xs text-slate-500">Cities listed</p>
+              </div>
+              <div class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <p class="text-xl font-extrabold text-brand">Free</p>
+                <p class="mt-1 text-xs text-slate-500">Estimates</p>
+              </div>
+              <div class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+                <p class="text-xl font-extrabold text-brand">Local</p>
+                <p class="mt-1 text-xs text-slate-500">Alabama crew</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="ph-map min-h-72 rounded-2xl border border-stone-200 shadow-sm">
+              Map embed placeholder
+            </div>
+            <p class="mt-3 text-center text-xs text-slate-500">
+              Replace with Google Maps embed of your service radius later.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary cities (featured) -->
+      <section class="mx-auto max-w-7xl px-4 py-14 lg:py-16">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-brand sm:text-3xl">Primary Service Cities</h2>
+            <p class="mt-2 max-w-2xl text-slate-600">
+              Main markets we serve most often. (Optional “featured” flag in CMS.)
+            </p>
+          </div>
+        </div>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article
+            class="card-hover rounded-2xl border border-brand/20 bg-white p-6 shadow-sm ring-1 ring-brand/10"
+          >
+            <span
+              class="inline-flex rounded-full bg-brand-light px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-brand"
+              >Featured</span
+            >
+            <h3 class="mt-3 text-lg font-extrabold text-brand">Huntsville</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Fence install &amp; repair for homes and businesses across the Rocket City.
+            </p>
+            <a
+              href="service-area-detail.html"
+              class="mt-4 inline-block text-sm font-semibold text-accent hover:text-accent-hover"
+              >View area details →</a
+            >
+          </article>
+          <article
+            class="card-hover rounded-2xl border border-brand/20 bg-white p-6 shadow-sm ring-1 ring-brand/10"
+          >
+            <span
+              class="inline-flex rounded-full bg-brand-light px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-brand"
+              >Featured</span
+            >
+            <h3 class="mt-3 text-lg font-extrabold text-brand">Madison</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Privacy, vinyl, and custom fences for Madison County neighborhoods.
+            </p>
+            <a
+              href="service-area-detail.html"
+              class="mt-4 inline-block text-sm font-semibold text-accent hover:text-accent-hover"
+              >View area details →</a
+            >
+          </article>
+          <article
+            class="card-hover rounded-2xl border border-brand/20 bg-white p-6 shadow-sm ring-1 ring-brand/10"
+          >
+            <span
+              class="inline-flex rounded-full bg-brand-light px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-brand"
+              >Featured</span
+            >
+            <h3 class="mt-3 text-lg font-extrabold text-brand">Decatur</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Residential and commercial fencing along the river region.
+            </p>
+            <a
+              href="service-area-detail.html"
+              class="mt-4 inline-block text-sm font-semibold text-accent hover:text-accent-hover"
+              >View area details →</a
+            >
+          </article>
+          <article
+            class="card-hover rounded-2xl border border-brand/20 bg-white p-6 shadow-sm ring-1 ring-brand/10"
+          >
+            <span
+              class="inline-flex rounded-full bg-brand-light px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-brand"
+              >Featured</span
+            >
+            <h3 class="mt-3 text-lg font-extrabold text-brand">Athens</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Quality installs for Athens and nearby Limestone County.
+            </p>
+            <a
+              href="service-area-detail.html"
+              class="mt-4 inline-block text-sm font-semibold text-accent hover:text-accent-hover"
+              >View area details →</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <!-- All Areas We Serve — improved card grid + search -->
+      <section id="all-areas" class="border-y border-stone-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-14 lg:py-16">
+          <div
+            class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
+          >
+            <div>
+              <div class="flex flex-wrap items-center gap-3">
+                <h2 class="text-2xl font-extrabold text-brand sm:text-3xl">
+                  All Areas We Serve
+                </h2>
+                <span
+                  id="areas-count"
+                  class="rounded-full bg-brand px-3 py-1 text-xs font-bold text-white"
+                  >18 cities</span
+                >
+              </div>
+              <p class="mt-2 max-w-xl text-slate-600">
+                Find your city below. One clean list for visitors — easy to power from a simple
+                CMS city list later.
+              </p>
+            </div>
+
+            <div class="w-full max-w-md">
+              <label class="mb-1.5 block text-sm font-semibold text-slate-700" for="areas-search"
+                >Search cities</label
+              >
+              <div class="relative">
+                <span
+                  class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"
+                    />
+                  </svg>
+                </span>
+                <input
+                  id="areas-search"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Type a city name…"
+                  class="w-full rounded-xl border border-stone-300 bg-stone-50 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- City cards: loop from CMS { name, state? } -->
+          <ul
+            id="areas-grid"
+            class="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+            role="list"
+          >
+            <li data-area-item data-area-name="huntsville">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent"
+                    >Huntsville</span
+                  >
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="madison">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent">Madison</span>
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="decatur">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent">Decatur</span>
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="athens">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent">Athens</span>
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="cullman">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent">Cullman</span>
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="florence">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent">Florence</span>
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="muscle shoals">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent"
+                    >Muscle Shoals</span
+                  >
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="hartselle">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent">Hartselle</span>
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="guntersville">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent"
+                    >Guntersville</span
+                  >
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="scottsboro">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent">Scottsboro</span>
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="albertville">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent"
+                    >Albertville</span
+                  >
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="harvest">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent">Harvest</span>
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="hazel green">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent"
+                    >Hazel Green</span
+                  >
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="owens cross roads">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent"
+                    >Owens Cross Roads</span
+                  >
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="new market">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent"
+                    >New Market</span
+                  >
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="toney">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent">Toney</span>
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="priceville">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent">Priceville</span>
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+
+            <li data-area-item data-area-name="redstone arsenal">
+              <a
+                href="service-area-detail.html"
+                class="group flex items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:shadow-md"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-light text-brand"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-bold text-brand group-hover:text-accent"
+                    >Redstone Arsenal</span
+                  >
+                  <span class="block text-xs text-slate-500">Alabama · Fence install &amp; repair</span>
+                </span>
+                <span class="text-accent opacity-0 transition group-hover:opacity-100" aria-hidden="true"
+                  >→</span
+                >
+              </a>
+            </li>
+          </ul>
+
+          <p id="areas-empty" class="mt-8 hidden text-center text-sm text-slate-500">
+            No cities match your search.
+            <a href="contact.html" class="font-semibold text-accent hover:text-accent-hover"
+              >Contact us</a
+            >
+            to check coverage.
+          </p>
+
+          <div
+            class="mt-10 overflow-hidden rounded-2xl border border-stone-200 bg-gradient-to-br from-brand to-brand-dark p-6 text-white sm:p-8"
+          >
+            <div
+              class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center"
+            >
+              <div>
+                <h3 class="text-xl font-extrabold">Don’t see your city?</h3>
+                <p class="mt-2 max-w-lg text-sm text-white/80">
+                  We often cover nearby towns and unlisted neighborhoods. Call or request an
+                  estimate — we’ll confirm if we can serve you.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a
+                  href="tel:+12055550199"
+                  class="rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/20"
+                  >Call (205) 555-0199</a
+                >
+                <a
+                  href="contact.html"
+                  class="rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-white hover:bg-accent-hover"
+                  >Check availability</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA -->
+      <section class="bg-accent">
+        <div
+          class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:flex-row sm:items-center"
+        >
+          <div class="text-white">
+            <h2 class="text-2xl font-extrabold sm:text-3xl">Serving your neighborhood?</h2>
+            <p class="mt-1 text-white/90">
+              Get a free fence estimate — demo phone and contact form.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="contact.html"
+              class="rounded-lg bg-white px-5 py-3 text-sm font-bold text-accent hover:bg-stone-100"
+              >Free Estimate</a
+            >
+            <a
+              href="tel:+12055550199"
+              class="rounded-lg border-2 border-white px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+              >(205) 555-0199</a
+            >
+          </div>
+        </div>
+      </section>
+{% endblock %}

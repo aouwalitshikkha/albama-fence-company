@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     "ckeditor",
     # Local apps
     "blog",
+    "static_page",
 ]
 
 MIDDLEWARE = [
@@ -38,10 +39,11 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "config.urls"
 
+# Templates live next to manage.py: BASE_DIR / "templates"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -51,6 +53,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.media",
                 "django.template.context_processors.static",
+                "static_page.context_processors.main_nav",
             ],
         },
     },
@@ -78,7 +81,7 @@ USE_I18N = True
 USE_TZ = True
 
 # ---------------------------------------------------------------------------
-# Static files (CSS, JS, images for the site) — BASE_DIR / "static"
+# Static files (CSS, JS, images) — BASE_DIR / "static"
 # ---------------------------------------------------------------------------
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]

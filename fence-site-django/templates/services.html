@@ -1,0 +1,639 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block seo_head %}
+<!-- Primary SEO -->
+    <title>Fencing Services | Alabama Fence Company</title>
+    <meta name="description" content="Wood, vinyl, chain link, aluminum, privacy, gates, repair, and commercial fencing in Alabama. Free estimates." />
+    <meta name="author" content="Alabama Fence Company" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <link rel="canonical" href="https://alabamafencecompany.com/services.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Fencing Services | Alabama Fence Company" />
+    <meta property="og:description" content="Wood, vinyl, chain link, aluminum, privacy, gates, repair, and commercial fencing in Alabama. Free estimates." />
+    <meta property="og:url" content="https://alabamafencecompany.com/services.html" />
+    <meta property="og:site_name" content="Alabama Fence Company" />
+    <meta property="og:image" content="https://alabamafencecompany.com/assets/og-default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alabama Fence Company" />
+    <meta property="og:image:type" content="image/jpeg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fencing Services | Alabama Fence Company" />
+    <meta name="twitter:description" content="Wood, vinyl, chain link, aluminum, privacy, gates, repair, and commercial fencing in Alabama. Free estimates." />
+    <meta name="twitter:image" content="https://alabamafencecompany.com/assets/og-default.jpg" />
+    <meta name="twitter:site" content="@alabamafenceco" />
+    <meta name="twitter:creator" content="@alabamafenceco" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Fencing Services | Alabama Fence Company",
+  "description": "Wood, vinyl, chain link, aluminum, privacy, gates, repair, and commercial fencing in Alabama. Free estimates.",
+  "url": "https://alabamafencecompany.com/services.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Alabama Fence Company",
+    "url": "https://alabamafencecompany.com"
+  }
+}
+    </script>
+{% endblock %}
+
+{% block content %}
+<!-- Hero + estimate form (same pattern as homepage) -->
+      <section class="ph-hero relative text-white">
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-brand-light">
+              Residential Â· Commercial Â· Alabama
+            </p>
+            <h1 class="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
+              Fence Types &amp; Services
+            </h1>
+            <p class="mt-4 max-w-2xl text-lg text-white/85">
+              Wood, vinyl, chain link, aluminum, privacy, gates, and repairs - all on one page.
+              Free estimates, quality materials, and professional installation. (Placeholder copy.)
+            </p>
+            <ul class="mt-6 flex flex-wrap gap-2 text-xs font-semibold sm:text-sm">
+              <li class="rounded-full bg-white/15 px-3 py-1.5">Free Estimates</li>
+              <li class="rounded-full bg-white/15 px-3 py-1.5">Financing Available</li>
+              <li class="rounded-full bg-white/15 px-3 py-1.5">Military Discount</li>
+              <li class="rounded-full bg-white/15 px-3 py-1.5">1-Year Warranty</li>
+            </ul>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#services-estimate"
+                class="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-accent-hover"
+                >Get Free Estimate</a
+              >
+              <a
+                href="tel:+12055550199"
+                class="rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20"
+                >Call (205) 555-0199</a
+              >
+            </div>
+          </div>
+
+          <!-- Hero form -->
+          <div
+            id="services-estimate"
+            class="rounded-2xl bg-white p-6 text-slate-900 shadow-xl sm:p-8"
+          >
+            <h2 class="text-xl font-bold text-brand">Request a Free Estimate</h2>
+            <p class="mt-1 text-sm text-slate-500">Demo form - no data is submitted.</p>
+            <form data-demo-form class="mt-6 space-y-4" action="#" method="post">
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="svc-hero-name">Name</label>
+                <input
+                  id="svc-hero-name"
+                  name="name"
+                  required
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="Your name"
+                />
+              </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-sm font-medium" for="svc-hero-phone">Phone</label>
+                  <input
+                    id="svc-hero-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                    placeholder="(205) 555-0000"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1 block text-sm font-medium" for="svc-hero-email">Email</label>
+                  <input
+                    id="svc-hero-email"
+                    name="email"
+                    type="email"
+                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                    placeholder="you@email.com"
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="svc-hero-service">Service</label>
+                <select
+                  id="svc-hero-service"
+                  name="service"
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                >
+                  <option value="">Select a serviceâ€¦</option>
+                  <option>Wood fencing</option>
+                  <option>Vinyl fencing</option>
+                  <option>Chain link</option>
+                  <option>Aluminum</option>
+                  <option>Privacy fencing</option>
+                  <option>Gates</option>
+                  <option>Repair</option>
+                  <option>Commercial</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="svc-hero-message">Message</label>
+                <textarea
+                  id="svc-hero-message"
+                  name="message"
+                  rows="3"
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="Project details (placeholder)"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full rounded-lg bg-accent py-3 text-sm font-bold text-white hover:bg-accent-hover"
+              >
+                Submit Request
+              </button>
+              <p data-form-note class="hidden text-sm font-medium text-brand"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Intro -->
+      <section class="border-b border-stone-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-12 lg:py-14">
+          <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h2 class="text-2xl font-extrabold tracking-tight text-brand sm:text-3xl">
+                Comprehensive Fence Solutions for Every Property
+              </h2>
+              <p class="mt-4 text-slate-600 leading-relaxed">
+                Choosing the right fence is a big decision. We guide Alabama homeowners and
+                businesses through materials, styles, and budgets - then install with clean
+                workmanship. From classic wood privacy fences to low-maintenance vinyl and
+                cost-effective chain link, we cover the options customers compare most.
+              </p>
+              <p class="mt-3 text-slate-600 leading-relaxed">
+                Beyond new installs: custom gates, fence repair, and commercial security solutions.
+                (All content is placeholder for the HTML template.)
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+                <p class="text-2xl font-extrabold text-brand">6+</p>
+                <p class="mt-1 text-sm text-slate-600">Material &amp; service options</p>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+                <p class="text-2xl font-extrabold text-brand">1â€“3</p>
+                <p class="mt-1 text-sm text-slate-600">Days typical install (placeholder)</p>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+                <p class="text-2xl font-extrabold text-brand">Free</p>
+                <p class="mt-1 text-sm text-slate-600">On-site estimates</p>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+                <p class="text-2xl font-extrabold text-brand">1-yr</p>
+                <p class="mt-1 text-sm text-slate-600">Workmanship warranty</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Service cards -->
+      <section id="service-details" class="bg-stone-100">
+        <div class="mx-auto max-w-7xl px-4 py-16">
+          <div class="max-w-2xl">
+            <h2 class="text-3xl font-extrabold tracking-tight text-brand">Our Fence Services</h2>
+            <p class="mt-2 text-slate-600">
+              Pick a service for details and a free estimate. One clear card per fence type.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <!-- Wood -->
+            <article
+              id="wood"
+              class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div class="ph-img aspect-[16/10]" data-label="Wood fencing"></div>
+              <div class="flex flex-1 flex-col p-5">
+                <span
+                  class="w-fit rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-accent"
+                  >Popular</span
+                >
+                <h3 class="mt-2 text-lg font-extrabold text-brand">Wood Fencing</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                  Privacy, picket, and post-and-rail styles with classic curb appeal for Alabama
+                  yards.
+                </p>
+                <div class="mt-4 border-t border-stone-100 pt-4">
+                  <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Best for</p>
+                  <p class="mt-1 text-sm text-slate-700">
+                    Backyard privacy Â· pets Â· property lines
+                  </p>
+                </div>
+                <ul class="mt-3 flex flex-wrap gap-1.5">
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    High privacy
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Custom styles
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Stain options
+                  </li>
+                </ul>
+                <a
+                  href="service-detail.html"
+                  class="mt-5 block rounded-lg bg-accent py-2.5 text-center text-sm font-bold text-white hover:bg-accent-hover"
+                  >View details</a
+                >
+              </div>
+            </article>
+
+            <!-- Vinyl -->
+            <article
+              id="vinyl"
+              class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div class="ph-img aspect-[16/10]" data-label="Vinyl fencing"></div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-lg font-extrabold text-brand">Vinyl Fencing</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                  Clean modern look with minimal upkeep - resists fading and peeling. HOA-friendly
+                  styles available.
+                </p>
+                <div class="mt-4 border-t border-stone-100 pt-4">
+                  <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Best for</p>
+                  <p class="mt-1 text-sm text-slate-700">
+                    Low maintenance Â· HOAs Â· long-term look
+                  </p>
+                </div>
+                <ul class="mt-3 flex flex-wrap gap-1.5">
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Low maintenance
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Color options
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Long lasting
+                  </li>
+                </ul>
+                <a
+                  href="service-detail.html"
+                  class="mt-5 block rounded-lg bg-accent py-2.5 text-center text-sm font-bold text-white hover:bg-accent-hover"
+                  >View details</a
+                >
+              </div>
+            </article>
+
+            <!-- Chain link -->
+            <article
+              id="chain-link"
+              class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div class="ph-img aspect-[16/10]" data-label="Chain link"></div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-lg font-extrabold text-brand">Chain Link</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                  Cost-effective security for large areas. Galvanized or coated options for homes
+                  and commercial sites.
+                </p>
+                <div class="mt-4 border-t border-stone-100 pt-4">
+                  <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Best for</p>
+                  <p class="mt-1 text-sm text-slate-700">
+                    Budget Â· large lots Â· commercial Â· pets
+                  </p>
+                </div>
+                <ul class="mt-3 flex flex-wrap gap-1.5">
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Budget friendly
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Durable
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Fast install
+                  </li>
+                </ul>
+                <a
+                  href="service-detail.html"
+                  class="mt-5 block rounded-lg bg-accent py-2.5 text-center text-sm font-bold text-white hover:bg-accent-hover"
+                  >View details</a
+                >
+              </div>
+            </article>
+
+            <!-- Aluminum -->
+            <article
+              id="aluminum"
+              class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div class="ph-img aspect-[16/10]" data-label="Aluminum fencing"></div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-lg font-extrabold text-brand">Aluminum &amp; Ornamental</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                  Elegant, rust-resistant fencing that keeps views open while defining your
+                  property.
+                </p>
+                <div class="mt-4 border-t border-stone-100 pt-4">
+                  <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Best for</p>
+                  <p class="mt-1 text-sm text-slate-700">
+                    Front yards Â· decorative Â· light commercial
+                  </p>
+                </div>
+                <ul class="mt-3 flex flex-wrap gap-1.5">
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Rust resistant
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Premium look
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Low maintenance
+                  </li>
+                </ul>
+                <a
+                  href="service-detail.html"
+                  class="mt-5 block rounded-lg bg-accent py-2.5 text-center text-sm font-bold text-white hover:bg-accent-hover"
+                  >View details</a
+                >
+              </div>
+            </article>
+
+            <!-- Privacy -->
+            <article
+              id="privacy"
+              class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div class="ph-img aspect-[16/10]" data-label="Privacy fencing"></div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-lg font-extrabold text-brand">Privacy Fencing</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                  Full-height wood or vinyl to block neighbors and create private outdoor living
+                  space.
+                </p>
+                <div class="mt-4 border-t border-stone-100 pt-4">
+                  <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Best for</p>
+                  <p class="mt-1 text-sm text-slate-700">
+                    Backyards Â· patios Â· pools Â· seclusion
+                  </p>
+                </div>
+                <ul class="mt-3 flex flex-wrap gap-1.5">
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Max privacy
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Wood or vinyl
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Custom height
+                  </li>
+                </ul>
+                <a
+                  href="service-detail.html"
+                  class="mt-5 block rounded-lg bg-accent py-2.5 text-center text-sm font-bold text-white hover:bg-accent-hover"
+                  >View details</a
+                >
+              </div>
+            </article>
+
+            <!-- Gates -->
+            <article
+              id="gates"
+              class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div class="ph-img aspect-[16/10]" data-label="Gates"></div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-lg font-extrabold text-brand">Gates</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                  Walk and driveway gates matched to your fence material with solid, everyday
+                  hardware.
+                </p>
+                <div class="mt-4 border-t border-stone-100 pt-4">
+                  <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Best for</p>
+                  <p class="mt-1 text-sm text-slate-700">
+                    New fences Â· driveway access Â· entries
+                  </p>
+                </div>
+                <ul class="mt-3 flex flex-wrap gap-1.5">
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Walk gates
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Driveway gates
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Custom design
+                  </li>
+                </ul>
+                <a
+                  href="service-detail.html"
+                  class="mt-5 block rounded-lg bg-accent py-2.5 text-center text-sm font-bold text-white hover:bg-accent-hover"
+                  >View details</a
+                >
+              </div>
+            </article>
+
+            <!-- Repair -->
+            <article
+              id="repair"
+              class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div class="ph-img aspect-[16/10]" data-label="Fence repair"></div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-lg font-extrabold text-brand">Fence Repair</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                  Fix leaning posts, broken panels, and storm damage - or get honest advice on
+                  full replacement.
+                </p>
+                <div class="mt-4 border-t border-stone-100 pt-4">
+                  <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Best for</p>
+                  <p class="mt-1 text-sm text-slate-700">
+                    Storm damage Â· sagging gates Â· sections
+                  </p>
+                </div>
+                <ul class="mt-3 flex flex-wrap gap-1.5">
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Fast response
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Cost effective
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    All materials
+                  </li>
+                </ul>
+                <a
+                  href="service-detail.html"
+                  class="mt-5 block rounded-lg bg-accent py-2.5 text-center text-sm font-bold text-white hover:bg-accent-hover"
+                  >View details</a
+                >
+              </div>
+            </article>
+
+            <!-- Commercial -->
+            <article
+              id="commercial"
+              class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div class="ph-img aspect-[16/10]" data-label="Commercial fencing"></div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-lg font-extrabold text-brand">Commercial &amp; Security</h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                  Secure businesses and facilities with durable systems built for access control
+                  and large sites.
+                </p>
+                <div class="mt-4 border-t border-stone-100 pt-4">
+                  <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Best for</p>
+                  <p class="mt-1 text-sm text-slate-700">
+                    Warehouses Â· retail Â· multi-unit Â· lots
+                  </p>
+                </div>
+                <ul class="mt-3 flex flex-wrap gap-1.5">
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Security focus
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Large sites
+                  </li>
+                  <li class="rounded-md bg-brand-light px-2 py-1 text-[11px] font-semibold text-brand">
+                    Access gates
+                  </li>
+                </ul>
+                <a
+                  href="service-detail.html"
+                  class="mt-5 block rounded-lg bg-accent py-2.5 text-center text-sm font-bold text-white hover:bg-accent-hover"
+                  >View details</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why choose (competitor strip) -->
+      <section class="bg-brand text-white">
+        <div class="mx-auto max-w-7xl px-4 py-16">
+          <h2 class="text-3xl font-extrabold tracking-tight">Why Choose Our Fence Company</h2>
+          <p class="mt-2 max-w-2xl text-white/80">
+            Trust points customers expect on fencing service pages (placeholder).
+          </p>
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-2xl bg-white/10 p-6">
+              <h3 class="font-bold">Free Estimates</h3>
+              <p class="mt-2 text-sm text-white/75">
+                Clear pricing before work starts - no pressure, no surprises.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-6">
+              <h3 class="font-bold">Quality Materials</h3>
+              <p class="mt-2 text-sm text-white/75">
+                Dependable suppliers and hardware suited for Alabama weather.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-6">
+              <h3 class="font-bold">Custom Craftsmanship</h3>
+              <p class="mt-2 text-sm text-white/75">
+                Fitted to your property lines, slopes, and style preferences.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-6">
+              <h3 class="font-bold">Financing Available</h3>
+              <p class="mt-2 text-sm text-white/75">
+                Flexible payment options for larger projects (demo offer).
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-6">
+              <h3 class="font-bold">Military Discount</h3>
+              <p class="mt-2 text-sm text-white/75">
+                Thank you for your service - ask about our military discount.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-6">
+              <h3 class="font-bold">1-Year Warranty</h3>
+              <p class="mt-2 text-sm text-white/75">
+                Workmanship backed for peace of mind after install (placeholder).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section class="border-b border-stone-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-16">
+          <h2 class="text-center text-3xl font-extrabold tracking-tight text-brand">
+            Our Simple Process
+          </h2>
+          <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <li class="rounded-2xl border border-stone-200 p-6 text-center">
+              <span
+                class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
+                >1</span
+              >
+              <h3 class="mt-4 font-bold text-brand">Request Estimate</h3>
+              <p class="mt-2 text-sm text-slate-600">Tell us material, approximate length, and city.</p>
+            </li>
+            <li class="rounded-2xl border border-stone-200 p-6 text-center">
+              <span
+                class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
+                >2</span
+              >
+              <h3 class="mt-4 font-bold text-brand">On-Site Measure</h3>
+              <p class="mt-2 text-sm text-slate-600">We review layout, utilities awareness, and options.</p>
+            </li>
+            <li class="rounded-2xl border border-stone-200 p-6 text-center">
+              <span
+                class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
+                >3</span
+              >
+              <h3 class="mt-4 font-bold text-brand">Professional Install</h3>
+              <p class="mt-2 text-sm text-slate-600">Clean crew, solid posts, finished gates.</p>
+            </li>
+            <li class="rounded-2xl border border-stone-200 p-6 text-center">
+              <span
+                class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
+                >4</span
+              >
+              <h3 class="mt-4 font-bold text-brand">Final Walkthrough</h3>
+              <p class="mt-2 text-sm text-slate-600">Confirm quality and answer maintenance questions.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Bottom CTA -->
+      <section class="bg-accent">
+        <div
+          class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:flex-row sm:items-center"
+        >
+          <div class="text-white">
+            <h2 class="text-2xl font-extrabold sm:text-3xl">Not sure which fence is right?</h2>
+            <p class="mt-1 text-white/90">
+              Weâ€™ll recommend materials for your yard, budget, and goals - free estimate.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="contact.html"
+              class="rounded-lg bg-white px-5 py-3 text-sm font-bold text-accent hover:bg-stone-100"
+              >Get Free Estimate</a
+            >
+            <a
+              href="tel:+12055550199"
+              class="rounded-lg border-2 border-white px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+              >(205) 555-0199</a
+            >
+          </div>
+        </div>
+      </section>
+{% endblock %}

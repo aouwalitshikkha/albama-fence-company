@@ -12,7 +12,7 @@ class BlogHomeView(ListView):
     """Blog listing page — /blog/"""
 
     model = Post
-    template_name = "blog/blog_home.html"
+    template_name = "blog.html"
     context_object_name = "posts"
     paginate_by = 9
 
@@ -35,7 +35,7 @@ class BlogDetailView(DetailView):
     """Single post page — /blog/<slug>/"""
 
     model = Post
-    template_name = "blog/blog_detail.html"
+    template_name = "blog-detail.html"
     context_object_name = "post"
     slug_field = "slug"
     slug_url_kwarg = "slug"

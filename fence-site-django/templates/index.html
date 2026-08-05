@@ -1,0 +1,791 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block seo_head %}
+<!-- Primary SEO -->
+    <title>Alabama Fence Company | Fence Installation & Repair</title>
+    <meta name="description" content="Quality fence installation and repair across North Alabama. Wood, vinyl, chain link, aluminum, gates. Free estimates. Licensed & insured." />
+    <meta name="author" content="Alabama Fence Company" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <link rel="canonical" href="https://alabamafencecompany.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Alabama Fence Company | Fence Installation & Repair" />
+    <meta property="og:description" content="Quality fence installation and repair across North Alabama. Wood, vinyl, chain link, aluminum, gates. Free estimates. Licensed & insured." />
+    <meta property="og:url" content="https://alabamafencecompany.com/" />
+    <meta property="og:site_name" content="Alabama Fence Company" />
+    <meta property="og:image" content="https://alabamafencecompany.com/assets/og-default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alabama Fence Company" />
+    <meta property="og:image:type" content="image/jpeg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alabama Fence Company | Fence Installation & Repair" />
+    <meta name="twitter:description" content="Quality fence installation and repair across North Alabama. Wood, vinyl, chain link, aluminum, gates. Free estimates. Licensed & insured." />
+    <meta name="twitter:image" content="https://alabamafencecompany.com/assets/og-default.jpg" />
+    <meta name="twitter:site" content="@alabamafenceco" />
+    <meta name="twitter:creator" content="@alabamafenceco" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "Alabama Fence Company",
+  "url": "https://alabamafencecompany.com",
+  "image": "https://alabamafencecompany.com/assets/og-default.jpg",
+  "description": "Quality fence installation and repair across North Alabama. Wood, vinyl, chain link, aluminum, gates. Free estimates. Licensed & insured.",
+  "telephone": "+1-205-555-0199",
+  "email": "info@alabamafencecompany.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 Placeholder Rd",
+    "addressLocality": "Huntsville",
+    "addressRegion": "AL",
+    "postalCode": "35801",
+    "addressCountry": "US"
+  },
+  "areaServed": "North Alabama",
+  "priceRange": "$$",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "opens": "08:00",
+    "closes": "18:00"
+  }
+}
+    </script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="alternate" type="application/rss+xml" title="Alabama Fence Company Blog Feed" href="https://alabamafencecompany.com/blog.html" />
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+      <section class="ph-hero relative text-white">
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
+          <div>
+            <p
+              class="mb-3 inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-light"
+            >
+              Huntsville · Madison · Across Alabama
+            </p>
+            <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">
+              Quality Fence Installation Built for Alabama Homes
+            </h1>
+            <p class="mt-4 max-w-xl text-lg text-white/85">
+              Placeholder copy: residential &amp; commercial fencing, repairs, and gates.
+              Free estimates. Financing &amp; military discounts available (demo text).
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="contact.html"
+                class="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-accent-hover"
+                >Get Free Estimate</a
+              >
+              <a
+                href="gallery.html"
+                class="rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20"
+                >View Our Work</a
+              >
+            </div>
+            <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/90">
+              <li>✓ Free Estimates</li>
+              <li>✓ Financing Available</li>
+              <li>✓ Military Discount</li>
+              <li>✓ 1-Year Warranty</li>
+            </ul>
+          </div>
+
+          <!-- Hero form -->
+          <div class="rounded-2xl bg-white p-6 text-slate-900 shadow-xl sm:p-8">
+            <h2 class="text-xl font-bold text-brand">Request a Free Estimate</h2>
+            <p class="mt-1 text-sm text-slate-500">Demo form — no data is submitted.</p>
+            <form data-demo-form class="mt-6 space-y-4" action="#" method="post">
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="hero-name">Name</label>
+                <input
+                  id="hero-name"
+                  name="name"
+                  required
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="Your name"
+                />
+              </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-sm font-medium" for="hero-phone">Phone</label>
+                  <input
+                    id="hero-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                    placeholder="(205) 555-0000"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1 block text-sm font-medium" for="hero-email">Email</label>
+                  <input
+                    id="hero-email"
+                    name="email"
+                    type="email"
+                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                    placeholder="you@email.com"
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="hero-service">Service</label>
+                <select
+                  id="hero-service"
+                  name="service"
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                >
+                  <option value="">Select a service…</option>
+                  <option>Wood fencing</option>
+                  <option>Vinyl fencing</option>
+                  <option>Chain link</option>
+                  <option>Aluminum</option>
+                  <option>Gates</option>
+                  <option>Repair</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="hero-message">Message</label>
+                <textarea
+                  id="hero-message"
+                  name="message"
+                  rows="3"
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="Project details (placeholder)"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full rounded-lg bg-accent py-3 text-sm font-bold text-white hover:bg-accent-hover"
+              >
+                Submit Request
+              </button>
+              <p data-form-note class="hidden text-sm font-medium text-brand"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust strip -->
+      <section class="border-b border-stone-200 bg-white">
+        <div
+          class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:grid-cols-4"
+        >
+          <div class="text-center">
+            <p class="text-2xl font-extrabold text-brand">4.9★</p>
+            <p class="text-sm text-slate-500">Google rating (placeholder)</p>
+          </div>
+          <div class="text-center">
+            <p class="text-2xl font-extrabold text-brand">500+</p>
+            <p class="text-sm text-slate-500">Projects (placeholder)</p>
+          </div>
+          <div class="text-center">
+            <p class="text-2xl font-extrabold text-brand">15+</p>
+            <p class="text-sm text-slate-500">Years experience (placeholder)</p>
+          </div>
+          <div class="text-center">
+            <p class="text-2xl font-extrabold text-brand">1-yr</p>
+            <p class="text-sm text-slate-500">Workmanship warranty</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services preview -->
+      <section class="mx-auto max-w-7xl px-4 py-16">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="text-3xl font-extrabold tracking-tight text-brand">Our Services</h2>
+            <p class="mt-2 max-w-2xl text-slate-600">
+              Wood, vinyl, chain link, aluminum, gates, and repairs — free estimates across Alabama.
+            </p>
+          </div>
+          <a
+            href="services.html"
+            class="text-sm font-semibold text-accent hover:text-accent-hover"
+            >View all services →</a
+          >
+        </div>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <a
+            href="service-detail.html"
+            class="card-hover rounded-2xl border border-stone-200 bg-white p-6 shadow-sm block"
+          >
+            <div class="ph-img mb-4 h-40 rounded-xl" data-label="Wood fence photo"></div>
+            <h3 class="text-lg font-bold text-brand">Wood Fencing</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Privacy, picket, and custom wood styles for residential yards.
+            </p>
+            <span class="mt-4 inline-block text-sm font-semibold text-accent">View details →</span>
+          </a>
+          <a
+            href="service-detail.html"
+            class="card-hover rounded-2xl border border-stone-200 bg-white p-6 shadow-sm block"
+          >
+            <div class="ph-img mb-4 h-40 rounded-xl" data-label="Vinyl fence photo"></div>
+            <h3 class="text-lg font-bold text-brand">Vinyl Fencing</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Low-maintenance, modern look for homes and HOAs.
+            </p>
+            <span class="mt-4 inline-block text-sm font-semibold text-accent">View details →</span>
+          </a>
+          <a
+            href="service-detail.html"
+            class="card-hover rounded-2xl border border-stone-200 bg-white p-6 shadow-sm block"
+          >
+            <div class="ph-img mb-4 h-40 rounded-xl" data-label="Chain link photo"></div>
+            <h3 class="text-lg font-bold text-brand">Chain Link</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Durable, cost-effective security for homes and commercial sites.
+            </p>
+            <span class="mt-4 inline-block text-sm font-semibold text-accent">View details →</span>
+          </a>
+          <a
+            href="service-detail.html"
+            class="card-hover rounded-2xl border border-stone-200 bg-white p-6 shadow-sm block"
+          >
+            <div class="ph-img mb-4 h-40 rounded-xl" data-label="Aluminum fence photo"></div>
+            <h3 class="text-lg font-bold text-brand">Aluminum &amp; Ornamental</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Elegant, rust-resistant fencing with lasting curb appeal.
+            </p>
+            <span class="mt-4 inline-block text-sm font-semibold text-accent">View details →</span>
+          </a>
+          <a
+            href="service-detail.html"
+            class="card-hover rounded-2xl border border-stone-200 bg-white p-6 shadow-sm block"
+          >
+            <div class="ph-img mb-4 h-40 rounded-xl" data-label="Gate photo"></div>
+            <h3 class="text-lg font-bold text-brand">Gates</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Walk gates, driveway gates, and custom entry solutions.
+            </p>
+            <span class="mt-4 inline-block text-sm font-semibold text-accent">View details →</span>
+          </a>
+          <a
+            href="service-detail.html"
+            class="card-hover rounded-2xl border border-stone-200 bg-white p-6 shadow-sm block"
+          >
+            <div class="ph-img mb-4 h-40 rounded-xl" data-label="Repair photo"></div>
+            <h3 class="text-lg font-bold text-brand">Fence Repair</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Fast repairs for storm damage, leaning posts, and worn panels.
+            </p>
+            <span class="mt-4 inline-block text-sm font-semibold text-accent">View details →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Why us -->
+      <section class="bg-brand text-white">
+        <div class="mx-auto max-w-7xl px-4 py-16">
+          <h2 class="text-3xl font-extrabold tracking-tight">Why Choose Us</h2>
+          <p class="mt-2 max-w-2xl text-white/80">
+            Placeholder selling points — swap with real differentiators later.
+          </p>
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-2xl bg-white/10 p-6">
+              <h3 class="font-bold">Free Estimates</h3>
+              <p class="mt-2 text-sm text-white/75">
+                Clear pricing with no-pressure quotes on every project.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-6">
+              <h3 class="font-bold">Local Crews</h3>
+              <p class="mt-2 text-sm text-white/75">
+                Alabama-based team that knows local codes and HOA rules.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-6">
+              <h3 class="font-bold">Quality Materials</h3>
+              <p class="mt-2 text-sm text-white/75">
+                Trusted suppliers and workmanship built to last.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-6">
+              <h3 class="font-bold">Warranty Backed</h3>
+              <p class="mt-2 text-sm text-white/75">
+                1-year workmanship warranty (placeholder terms).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery preview -->
+      <section class="mx-auto max-w-7xl px-4 py-16">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="text-3xl font-extrabold tracking-tight text-brand">Recent Projects</h2>
+            <p class="mt-2 text-slate-600">Placeholder image blocks — replace with real photos.</p>
+          </div>
+          <a
+            href="gallery.html"
+            class="text-sm font-semibold text-accent hover:text-accent-hover"
+            >Full gallery →</a
+          >
+        </div>
+        <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
+          <div class="ph-img aspect-[4/3] rounded-xl" data-label="Project 1"></div>
+          <div class="ph-img aspect-[4/3] rounded-xl" data-label="Project 2"></div>
+          <div class="ph-img aspect-[4/3] rounded-xl" data-label="Project 3"></div>
+          <div class="ph-img aspect-[4/3] rounded-xl" data-label="Project 4"></div>
+          <div class="ph-img aspect-[4/3] rounded-xl" data-label="Project 5"></div>
+          <div class="ph-img aspect-[4/3] rounded-xl" data-label="Project 6"></div>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section class="border-y border-stone-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-16">
+          <h2 class="text-center text-3xl font-extrabold tracking-tight text-brand">
+            How It Works
+          </h2>
+          <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <li class="rounded-2xl border border-stone-200 p-6 text-center">
+              <span
+                class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
+                >1</span
+              >
+              <h3 class="mt-4 font-bold">Request Estimate</h3>
+              <p class="mt-2 text-sm text-slate-600">Call or fill out our free quote form.</p>
+            </li>
+            <li class="rounded-2xl border border-stone-200 p-6 text-center">
+              <span
+                class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
+                >2</span
+              >
+              <h3 class="mt-4 font-bold">Site Visit</h3>
+              <p class="mt-2 text-sm text-slate-600">We measure, advise materials, and price the job.</p>
+            </li>
+            <li class="rounded-2xl border border-stone-200 p-6 text-center">
+              <span
+                class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
+                >3</span
+              >
+              <h3 class="mt-4 font-bold">Professional Install</h3>
+              <p class="mt-2 text-sm text-slate-600">Clean install by experienced local crews.</p>
+            </li>
+            <li class="rounded-2xl border border-stone-200 p-6 text-center">
+              <span
+                class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white"
+                >4</span
+              >
+              <h3 class="mt-4 font-bold">Walkthrough</h3>
+              <p class="mt-2 text-sm text-slate-600">Final check so you’re happy with the result.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="mx-auto max-w-7xl px-4 py-16">
+        <h2 class="text-3xl font-extrabold tracking-tight text-brand">What Customers Say</h2>
+        <p class="mt-2 text-slate-600">Placeholder reviews — replace with real testimonials.</p>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <blockquote class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+            <p class="text-sm text-slate-700">
+              “Placeholder review: Great communication and a beautiful privacy fence. Highly
+              recommend.”
+            </p>
+            <footer class="mt-4 text-sm font-semibold text-brand">— Jamie R., Huntsville</footer>
+          </blockquote>
+          <blockquote class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+            <p class="text-sm text-slate-700">
+              “Placeholder review: On time, clean job site, fair price. Our vinyl fence looks
+              perfect.”
+            </p>
+            <footer class="mt-4 text-sm font-semibold text-brand">— Carlos M., Madison</footer>
+          </blockquote>
+          <blockquote class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+            <p class="text-sm text-slate-700">
+              “Placeholder review: They repaired storm damage quickly. Professional from start to
+              finish.”
+            </p>
+            <footer class="mt-4 text-sm font-semibold text-brand">— Dana K., Decatur</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Latest blog -->
+      <section id="latest-blog" class="border-y border-stone-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-16">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-wide text-accent">Blog</p>
+              <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-brand">
+                Latest Blog Posts
+              </h2>
+              <p class="mt-2 max-w-2xl text-slate-600">
+                Placeholder articles for tips and fencing advice. Swap with real posts when the
+                site is dynamic.
+              </p>
+            </div>
+            <a
+              href="blog.html"
+              class="text-sm font-semibold text-accent hover:text-accent-hover"
+              >View all posts →</a
+            >
+          </div>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            <article
+              class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 shadow-sm transition hover:shadow-md"
+            >
+              <div class="ph-img aspect-[16/10]" data-label="Blog image 1"></div>
+              <div class="flex flex-1 flex-col p-6">
+                <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
+                  >May 28, 2025</time
+                >
+                <h3 class="mt-2 text-lg font-bold text-brand">
+                  <a href="blog-detail.html" class="hover:text-accent"
+                    >How to Prepare for Fence Installation</a
+                  >
+                </h3>
+                <p class="mt-2 flex-1 text-sm text-slate-600">
+                  Placeholder: steps to take before install day — property lines, utilities, and
+                  yard prep.
+                </p>
+                <a
+                  href="blog-detail.html"
+                  class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
+                  >Read more →</a
+                >
+              </div>
+            </article>
+
+            <article
+              class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 shadow-sm transition hover:shadow-md"
+            >
+              <div class="ph-img aspect-[16/10]" data-label="Blog image 2"></div>
+              <div class="flex flex-1 flex-col p-6">
+                <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
+                  >Jan 15, 2025</time
+                >
+                <h3 class="mt-2 text-lg font-bold text-brand">
+                  <a href="blog-detail.html" class="hover:text-accent"
+                    >3 Key Benefits of Working With Professional Fence Builders</a
+                  >
+                </h3>
+                <p class="mt-2 flex-1 text-sm text-slate-600">
+                  Placeholder: why hiring pros saves time, avoids permit issues, and improves
+                  longevity.
+                </p>
+                <a
+                  href="blog-detail.html"
+                  class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
+                  >Read more →</a
+                >
+              </div>
+            </article>
+
+            <article
+              class="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 shadow-sm transition hover:shadow-md"
+            >
+              <div class="ph-img aspect-[16/10]" data-label="Blog image 3"></div>
+              <div class="flex flex-1 flex-col p-6">
+                <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
+                  >Aug 20, 2024</time
+                >
+                <h3 class="mt-2 text-lg font-bold text-brand">
+                  <a href="blog-detail.html" class="hover:text-accent"
+                    >Choosing the Right Fencing Material for Your Needs</a
+                  >
+                </h3>
+                <p class="mt-2 flex-1 text-sm text-slate-600">
+                  Placeholder: wood vs vinyl vs chain link vs aluminum — quick guide for Alabama
+                  homeowners.
+                </p>
+                <a
+                  href="blog-detail.html"
+                  class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
+                  >Read more →</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="mx-auto max-w-7xl px-4 py-16">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-wide text-accent">FAQ</p>
+          <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-brand">
+            Frequently Asked Questions
+          </h2>
+          <p class="mt-2 text-slate-600">
+            Common questions about fencing — placeholder answers for the demo site.
+          </p>
+          <a
+            href="faq.html"
+            class="mt-3 inline-block text-sm font-semibold text-accent hover:text-accent-hover"
+            >View all FAQs →</a
+          >
+        </div>
+
+        <div class="mx-auto mt-10 max-w-3xl space-y-3">
+          <details
+            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
+          >
+            <summary
+              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
+            >
+              <span class="flex items-center justify-between gap-4">
+                What types of fences do you install?
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              We install wood, vinyl, aluminum, ornamental, and chain-link fences for residential
+              and commercial properties. Our team helps you choose the best material for privacy,
+              security, budget, and style. (Placeholder answer.)
+            </p>
+          </details>
+
+          <details
+            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
+          >
+            <summary
+              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
+            >
+              <span class="flex items-center justify-between gap-4">
+                Do you offer free estimates?
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Yes. Free estimates are available for most projects. Call
+              <a href="tel:+12055550199" class="font-semibold text-accent hover:text-accent-hover"
+                >(205) 555-0199</a
+              >
+              or use the estimate form on this site. (Placeholder.)
+            </p>
+          </details>
+
+          <details
+            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
+          >
+            <summary
+              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
+            >
+              <span class="flex items-center justify-between gap-4">
+                How long does fence installation usually take?
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Most residential installs take about one to three days, depending on length,
+              material, terrain, and weather. Custom or large commercial jobs may take longer. We’ll
+              give you a clear timeline with your quote. (Placeholder.)
+            </p>
+          </details>
+
+          <details
+            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
+          >
+            <summary
+              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
+            >
+              <span class="flex items-center justify-between gap-4">
+                Can you repair my existing fence?
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Absolutely. We repair leaning posts, damaged panels, broken gates, and storm damage.
+              Sometimes a repair is enough; if replacement is smarter, we’ll say so honestly.
+              (Placeholder.)
+            </p>
+          </details>
+
+          <details
+            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
+          >
+            <summary
+              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
+            >
+              <span class="flex items-center justify-between gap-4">
+                Do you install gates?
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Yes. We design and install walk gates, driveway gates, and custom entries to match
+              your fence. Manual and automated options can be discussed on your estimate.
+              (Placeholder.)
+            </p>
+          </details>
+
+          <details
+            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
+          >
+            <summary
+              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
+            >
+              <span class="flex items-center justify-between gap-4">
+                Do I need a permit for a new fence?
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Permit rules vary by city and HOA in Alabama. We can help you understand typical
+              requirements for your area during the estimate process. Always check local codes
+              before install. (Placeholder.)
+            </p>
+          </details>
+
+          <details
+            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
+          >
+            <summary
+              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
+            >
+              <span class="flex items-center justify-between gap-4">
+                Do you offer financing or military discounts?
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Financing options and military discounts are listed as available for this demo.
+              Mention any discount when you request your estimate. Terms and eligibility are
+              placeholders until you connect real offers.
+            </p>
+          </details>
+
+          <details
+            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
+          >
+            <summary
+              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
+            >
+              <span class="flex items-center justify-between gap-4">
+                What warranty do you provide?
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              We advertise a 1-year workmanship warranty on this demo site. Material warranties
+              depend on the manufacturer. Final warranty details will be confirmed on your
+              proposal. (Placeholder.)
+            </p>
+          </details>
+        </div>
+
+        <p class="mt-8 text-center text-sm text-slate-600">
+          Still have questions?
+          <a href="contact.html" class="font-semibold text-accent hover:text-accent-hover"
+            >Contact us</a
+          >
+          or call
+          <a href="tel:+12055550199" class="font-semibold text-accent hover:text-accent-hover"
+            >(205) 555-0199</a
+          >.
+        </p>
+      </section>
+
+      <!-- Service area teaser -->
+      <section class="bg-stone-100">
+        <div class="mx-auto max-w-7xl px-4 py-16">
+          <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h2 class="text-3xl font-extrabold tracking-tight text-brand">Service Areas</h2>
+              <p class="mt-3 text-slate-600">
+                Placeholder: proudly serving North Alabama and surrounding communities. Full list
+                on the service areas page.
+              </p>
+              <ul class="mt-6 grid grid-cols-2 gap-2 text-sm font-medium text-slate-700 sm:grid-cols-3">
+                <li>Huntsville</li>
+                <li>Madison</li>
+                <li>Decatur</li>
+                <li>Athens</li>
+                <li>Cullman</li>
+                <li>Florence</li>
+              </ul>
+              <a
+                href="service-areas.html"
+                class="mt-6 inline-block text-sm font-semibold text-accent hover:text-accent-hover"
+                >See all areas →</a
+              >
+            </div>
+            <div class="ph-img min-h-64 rounded-2xl" data-label="Map placeholder"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="bg-accent">
+        <div
+          class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:flex-row sm:items-center"
+        >
+          <div class="text-white">
+            <h2 class="text-2xl font-extrabold sm:text-3xl">Ready for a free estimate?</h2>
+            <p class="mt-1 text-white/90">Call or request a quote online — demo contact info.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="tel:+12055550199"
+              class="rounded-lg bg-white px-5 py-3 text-sm font-bold text-accent hover:bg-stone-100"
+              >(205) 555-0199</a
+            >
+            <a
+              href="contact.html"
+              class="rounded-lg border-2 border-white px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+              >Contact Us</a
+            >
+          </div>
+        </div>
+      </section>
+{% endblock %}
