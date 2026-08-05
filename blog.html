@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fence Tips &amp; Blog | Alabama Fence Company</title>
+    <meta
+      name="description"
+      content="Fence installation tips, material guides, and local advice from Alabama Fence Company. Placeholder blog listing for CMS."
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-brand: #1b4332;
+        --color-brand-dark: #0d1b12;
+        --color-brand-light: #d8f3dc;
+        --color-accent: #e85d04;
+        --color-accent-hover: #dc2f02;
+        --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+    </style>
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-stone-50 text-slate-900 antialiased">
+    <div class="bg-brand-dark text-white text-sm">
+      <div
+        class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2"
+      >
+        <p class="text-white/90">
+          Serving Alabama · Free Estimates · Licensed &amp; Insured
+          <span class="text-white/50">(placeholder)</span>
+        </p>
+        <a
+          href="tel:+12055550199"
+          class="font-semibold text-orange-400 hover:text-orange-300"
+          >(205) 555-0199</a
+        >
+      </div>
+    </div>
+
+    <header class="sticky top-0 z-50 border-b border-stone-200 bg-white/95 backdrop-blur">
+      <div
+        class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3"
+      >
+        <a href="index.html" class="flex items-center gap-2 shrink-0">
+          <span
+            class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand text-sm font-extrabold text-white"
+            >AFC</span
+          >
+          <span class="leading-tight">
+            <span class="block text-base font-extrabold tracking-tight text-brand"
+              >Alabama Fence Company</span
+            >
+            <span class="block text-xs text-slate-500">Text Logo · Demo</span>
+          </span>
+        </a>
+        <nav class="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          <a data-nav href="index.html" class="text-sm font-medium text-slate-700 hover:text-brand"
+            >Home</a
+          >
+          <a data-nav href="services.html" class="text-sm font-medium text-slate-700 hover:text-brand"
+            >Services</a
+          >
+          <a data-nav href="gallery.html" class="text-sm font-medium text-slate-700 hover:text-brand"
+            >Gallery</a
+          >
+          <a data-nav href="blog.html" class="text-sm font-medium text-slate-700 hover:text-brand"
+            >Blog</a
+          >
+          <a
+            data-nav
+            href="service-areas.html"
+            class="text-sm font-medium text-slate-700 hover:text-brand"
+            >Service Areas</a
+          >
+          <a data-nav href="about.html" class="text-sm font-medium text-slate-700 hover:text-brand"
+            >About</a
+          >
+          <a data-nav href="contact.html" class="text-sm font-medium text-slate-700 hover:text-brand"
+            >Contact</a
+          >
+        </nav>
+        <div class="hidden items-center gap-3 sm:flex">
+          <a
+            href="tel:+12055550199"
+            class="text-sm font-semibold text-brand hover:text-brand-dark"
+            >(205) 555-0199</a
+          >
+          <a
+            href="contact.html"
+            class="rounded-lg bg-accent px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-accent-hover"
+            >Free Estimate</a
+          >
+        </div>
+        <button
+          id="nav-toggle"
+          type="button"
+          class="inline-flex items-center justify-center rounded-lg border border-stone-200 p-2 lg:hidden"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden border-t border-stone-200 bg-white lg:hidden">
+        <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3" aria-label="Mobile">
+          <a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >Home</a
+          >
+          <a href="services.html" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >Services</a
+          >
+          <a href="gallery.html" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >Gallery</a
+          >
+          <a href="blog.html" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >Blog</a
+          >
+          <a
+            href="service-areas.html"
+            class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >Service Areas</a
+          >
+          <a href="about.html" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >About</a
+          >
+          <a href="contact.html" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100"
+            >Contact</a
+          >
+          <a
+            href="contact.html"
+            class="mt-2 rounded-lg bg-accent px-3 py-2.5 text-center text-sm font-bold text-white"
+            >Free Estimate</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="page-hero">
+        <div class="mx-auto max-w-7xl px-4 py-12 lg:py-16">
+          <p class="text-sm font-semibold uppercase tracking-wide text-accent">Blog</p>
+          <h1 class="mt-2 max-w-3xl text-4xl font-extrabold tracking-tight text-brand sm:text-5xl">
+            Fence tips &amp; advice
+          </h1>
+          <p class="mt-4 max-w-2xl text-lg text-slate-600">
+            Guides on materials, prep, and maintenance for Alabama homeowners. Posts load from
+            your CMS later — one listing page, one detail template.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href="contact.html"
+              class="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-accent-hover"
+              >Get Free Estimate</a
+            >
+            <a
+              href="services.html"
+              class="rounded-lg border border-brand px-6 py-3 text-sm font-bold text-brand hover:bg-brand-light"
+              >View Services</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!--
+        BLOG LIST (dynamic later)
+        Loop posts: image, title, slug, excerpt, date, optional category
+      -->
+      <section class="mx-auto max-w-7xl px-4 py-14 lg:py-16">
+        <!-- Featured post -->
+        <article
+          class="card-hover overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:grid lg:grid-cols-2"
+        >
+          <a href="blog-detail.html" class="block">
+            <div class="ph-img min-h-56 lg:h-full lg:min-h-[20rem]" data-label="Featured post"></div>
+          </a>
+          <div class="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+            <span
+              class="w-fit rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-accent"
+              >Featured</span
+            >
+            <time class="mt-3 text-xs font-medium uppercase tracking-wide text-slate-500"
+              >May 28, 2025</time
+            >
+            <h2 class="mt-2 text-2xl font-extrabold text-brand sm:text-3xl">
+              <a href="blog-detail.html" class="hover:text-accent"
+                >How to Prepare for Fence Installation</a
+              >
+            </h2>
+            <p class="mt-3 text-slate-600">
+              Steps to take before install day — property lines, utilities, yard prep, and what
+              to expect from our crew. (Placeholder excerpt.)
+            </p>
+            <a
+              href="blog-detail.html"
+              class="mt-6 inline-flex text-sm font-semibold text-accent hover:text-accent-hover"
+              >Read article →</a
+            >
+          </div>
+        </article>
+
+        <!-- Post grid -->
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article
+            class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+          >
+            <a href="blog-detail.html" class="block">
+              <div class="ph-img aspect-[16/10]" data-label="Blog image"></div>
+            </a>
+            <div class="flex flex-1 flex-col p-5">
+              <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
+                >Jan 15, 2025</time
+              >
+              <h2 class="mt-2 text-lg font-bold text-brand">
+                <a href="blog-detail.html" class="hover:text-accent"
+                  >3 Key Benefits of Working With Professional Fence Builders</a
+                >
+              </h2>
+              <p class="mt-2 flex-1 text-sm text-slate-600">
+                Why hiring pros saves time, avoids permit issues, and improves longevity.
+              </p>
+              <a
+                href="blog-detail.html"
+                class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
+                >Read more →</a
+              >
+            </div>
+          </article>
+
+          <article
+            class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+          >
+            <a href="blog-detail.html" class="block">
+              <div class="ph-img aspect-[16/10]" data-label="Blog image"></div>
+            </a>
+            <div class="flex flex-1 flex-col p-5">
+              <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
+                >Aug 20, 2024</time
+              >
+              <h2 class="mt-2 text-lg font-bold text-brand">
+                <a href="blog-detail.html" class="hover:text-accent"
+                  >Choosing the Right Fencing Material for Your Needs</a
+                >
+              </h2>
+              <p class="mt-2 flex-1 text-sm text-slate-600">
+                Wood vs vinyl vs chain link vs aluminum — a quick guide for Alabama homes.
+              </p>
+              <a
+                href="blog-detail.html"
+                class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
+                >Read more →</a
+              >
+            </div>
+          </article>
+
+          <article
+            class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+          >
+            <a href="blog-detail.html" class="block">
+              <div class="ph-img aspect-[16/10]" data-label="Blog image"></div>
+            </a>
+            <div class="flex flex-1 flex-col p-5">
+              <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
+                >Mar 14, 2024</time
+              >
+              <h2 class="mt-2 text-lg font-bold text-brand">
+                <a href="blog-detail.html" class="hover:text-accent"
+                  >Popular Fence Design Ideas for a Modern Home</a
+                >
+              </h2>
+              <p class="mt-2 flex-1 text-sm text-slate-600">
+                Style ideas that boost curb appeal while keeping privacy and security.
+              </p>
+              <a
+                href="blog-detail.html"
+                class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
+                >Read more →</a
+              >
+            </div>
+          </article>
+
+          <article
+            class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+          >
+            <a href="blog-detail.html" class="block">
+              <div class="ph-img aspect-[16/10]" data-label="Blog image"></div>
+            </a>
+            <div class="flex flex-1 flex-col p-5">
+              <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
+                >Aug 7, 2023</time
+              >
+              <h2 class="mt-2 text-lg font-bold text-brand">
+                <a href="blog-detail.html" class="hover:text-accent"
+                  >Things to Know About Installing Chain Link Fencing</a
+                >
+              </h2>
+              <p class="mt-2 flex-1 text-sm text-slate-600">
+                Cost, durability, and when chain link is the smart choice.
+              </p>
+              <a
+                href="blog-detail.html"
+                class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
+                >Read more →</a
+              >
+            </div>
+          </article>
+
+          <article
+            class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+          >
+            <a href="blog-detail.html" class="block">
+              <div class="ph-img aspect-[16/10]" data-label="Blog image"></div>
+            </a>
+            <div class="flex flex-1 flex-col p-5">
+              <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
+                >Jun 2, 2023</time
+              >
+              <h2 class="mt-2 text-lg font-bold text-brand">
+                <a href="blog-detail.html" class="hover:text-accent"
+                  >How Long Does a New Fence Last?</a
+                >
+              </h2>
+              <p class="mt-2 flex-1 text-sm text-slate-600">
+                Lifespan by material and simple maintenance tips for Alabama weather.
+              </p>
+              <a
+                href="blog-detail.html"
+                class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
+                >Read more →</a
+              >
+            </div>
+          </article>
+
+          <article
+            class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+          >
+            <a href="blog-detail.html" class="block">
+              <div class="ph-img aspect-[16/10]" data-label="Blog image"></div>
+            </a>
+            <div class="flex flex-1 flex-col p-5">
+              <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
+                >Apr 10, 2023</time
+              >
+              <h2 class="mt-2 text-lg font-bold text-brand">
+                <a href="blog-detail.html" class="hover:text-accent"
+                  >Do You Need a Permit for a Fence in Alabama?</a
+                >
+              </h2>
+              <p class="mt-2 flex-1 text-sm text-slate-600">
+                General guidance on permits and HOAs — always check local rules.
+              </p>
+              <a
+                href="blog-detail.html"
+                class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
+                >Read more →</a
+              >
+            </div>
+          </article>
+        </div>
+
+        <!-- Simple pagination placeholder -->
+        <nav
+          class="mt-12 flex flex-wrap items-center justify-center gap-2"
+          aria-label="Blog pagination"
+        >
+          <span
+            class="rounded-lg border border-stone-200 bg-stone-100 px-4 py-2 text-sm font-semibold text-slate-400"
+            >Previous</span
+          >
+          <span
+            class="rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white"
+            aria-current="page"
+            >1</span
+          >
+          <a
+            href="blog.html"
+            class="rounded-lg border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand/30"
+            >2</a
+          >
+          <a
+            href="blog.html"
+            class="rounded-lg border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand/30"
+            >Next</a
+          >
+        </nav>
+      </section>
+
+      <!-- CTA -->
+      <section class="bg-accent">
+        <div
+          class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:flex-row sm:items-center"
+        >
+          <div class="text-white">
+            <h2 class="text-2xl font-extrabold sm:text-3xl">Ready for a new fence?</h2>
+            <p class="mt-1 text-white/90">Get a free estimate from our local Alabama crew.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="contact.html"
+              class="rounded-lg bg-white px-5 py-3 text-sm font-bold text-accent hover:bg-stone-100"
+              >Free Estimate</a
+            >
+            <a
+              href="tel:+12055550199"
+              class="rounded-lg border-2 border-white px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+              >(205) 555-0199</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-brand-dark text-white">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p class="text-lg font-extrabold">Alabama Fence Company</p>
+          <p class="mt-2 text-sm text-white/70">
+            Text logo demo site for alabamafencecompany.com. All content is placeholder.
+          </p>
+        </div>
+        <div>
+          <p class="text-sm font-bold uppercase tracking-wide text-white/50">Pages</p>
+          <ul class="mt-3 space-y-2 text-sm text-white/85">
+            <li><a class="hover:text-orange-300" href="services.html">Services</a></li>
+            <li><a class="hover:text-orange-300" href="gallery.html">Gallery</a></li>
+            <li><a class="hover:text-orange-300" href="blog.html">Blog</a></li>
+            <li><a class="hover:text-orange-300" href="service-areas.html">Service Areas</a></li>
+            <li><a class="hover:text-orange-300" href="about.html">About</a></li>
+            <li><a class="hover:text-orange-300" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-bold uppercase tracking-wide text-white/50">Contact</p>
+          <ul class="mt-3 space-y-2 text-sm text-white/85">
+            <li>
+              <a class="hover:text-orange-300" href="tel:+12055550199">(205) 555-0199</a>
+            </li>
+            <li>
+              <a class="hover:text-orange-300" href="mailto:info@alabamafencecompany.com"
+                >info@alabamafencecompany.com</a
+              >
+            </li>
+            <li>123 Placeholder Rd<br />Huntsville, AL 35801</li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-bold uppercase tracking-wide text-white/50">Hours</p>
+          <ul class="mt-3 space-y-2 text-sm text-white/85">
+            <li>Mon–Sat: 8:00 am – 6:00 pm</li>
+            <li>Sunday: Closed</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 py-4 text-center text-xs text-white/50">
+        © <span id="year"></span> Alabama Fence Company. Demo / placeholder website.
+      </div>
+    </footer>
+
+    <div
+      class="fixed inset-x-0 bottom-0 z-50 flex border-t border-stone-200 bg-white p-2 shadow-lg md:hidden"
+    >
+      <a
+        href="tel:+12055550199"
+        class="flex flex-1 items-center justify-center rounded-lg bg-brand py-3 text-sm font-bold text-white"
+        >Call</a
+      >
+      <a
+        href="contact.html"
+        class="ml-2 flex flex-1 items-center justify-center rounded-lg bg-accent py-3 text-sm font-bold text-white"
+        >Free Quote</a
+      >
+    </div>
+    <script src="js/main.js"></script>
+  </body>
+</html>
