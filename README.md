@@ -9,7 +9,8 @@ All content is **placeholder**. Text logo. Demo phone: **(205) 555-0199**.
 | File | Purpose |
 |------|---------|
 | `index.html` | Home — hero, estimate form, services preview, trust, gallery teaser |
-| `services.html` | All services on **one** page (no per-category URLs yet) |
+| `services.html` | All services overview + cards |
+| `service-detail.html` | Single service detail **template** (demo: Wood Fencing) |
 | `gallery.html` | Project photo placeholders |
 | `service-areas.html` | City list for local SEO |
 | `about.html` | Company story placeholders |
