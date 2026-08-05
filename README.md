@@ -10,7 +10,8 @@ All content is **placeholder**. Text logo. Demo phone: **(205) 555-0199**.
 |------|---------|
 | `index.html` | Home — hero, estimate form, services preview, trust, gallery teaser |
 | `services.html` | All services overview + cards |
-| `service-detail.html` | Single service detail **template** (demo: Wood Fencing) |
+| `service-detail.html` | Single service detail **template** (CKEditor body) |
+| `service-area-detail.html` | Single city/area detail **template** (demo: Huntsville) |
 | `gallery.html` | Project photo placeholders |
 | `service-areas.html` | City list for local SEO |
 | `about.html` | Company story placeholders |
