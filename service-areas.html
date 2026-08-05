@@ -145,35 +145,106 @@
     </header>
 
     <main>
-      <!-- Hero -->
+      <!-- Hero + estimate form -->
       <section class="ph-hero relative text-white">
-        <div class="mx-auto max-w-7xl px-4 py-14 lg:py-20">
-          <p class="text-sm font-semibold uppercase tracking-wider text-brand-light">
-            Local fence contractor
-          </p>
-          <h1 class="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Fence Installation Across North Alabama
-          </h1>
-          <p class="mt-4 max-w-2xl text-lg text-white/85">
-            Proudly serving Huntsville, Madison, Decatur, Athens, and surrounding communities.
-            Free estimates · Residential &amp; commercial. (Placeholder coverage.)
-          </p>
-          <ul class="mt-6 flex flex-wrap gap-2 text-xs font-semibold sm:text-sm">
-            <li class="rounded-full bg-white/15 px-3 py-1.5">Free Estimates</li>
-            <li class="rounded-full bg-white/15 px-3 py-1.5">Same-week quotes</li>
-            <li class="rounded-full bg-white/15 px-3 py-1.5">Licensed &amp; insured</li>
-          </ul>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a
-              href="contact.html"
-              class="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-accent-hover"
-              >Get Free Estimate</a
-            >
-            <a
-              href="tel:+12055550199"
-              class="rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20"
-              >Call (205) 555-0199</a
-            >
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-brand-light">
+              Local fence contractor
+            </p>
+            <h1 class="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
+              Fence Installation Across North Alabama
+            </h1>
+            <p class="mt-4 max-w-2xl text-lg text-white/85">
+              Proudly serving Huntsville, Madison, Decatur, Athens, and surrounding communities.
+              Free estimates · Residential &amp; commercial. (Placeholder coverage.)
+            </p>
+            <ul class="mt-6 flex flex-wrap gap-2 text-xs font-semibold sm:text-sm">
+              <li class="rounded-full bg-white/15 px-3 py-1.5">Free Estimates</li>
+              <li class="rounded-full bg-white/15 px-3 py-1.5">Same-week quotes</li>
+              <li class="rounded-full bg-white/15 px-3 py-1.5">Licensed &amp; insured</li>
+            </ul>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#areas-estimate"
+                class="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white hover:bg-accent-hover"
+                >Get Free Estimate</a
+              >
+              <a
+                href="tel:+12055550199"
+                class="rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20"
+                >Call (205) 555-0199</a
+              >
+            </div>
+          </div>
+
+          <div
+            id="areas-estimate"
+            class="rounded-2xl bg-white p-6 text-slate-900 shadow-xl sm:p-8"
+          >
+            <h2 class="text-xl font-bold text-brand">Request a Free Estimate</h2>
+            <p class="mt-1 text-sm text-slate-500">Demo form — no data is submitted.</p>
+            <form data-demo-form class="mt-6 space-y-4" action="#" method="post">
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="areas-hero-name">Name</label>
+                <input
+                  id="areas-hero-name"
+                  name="name"
+                  required
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="Your name"
+                />
+              </div>
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="areas-hero-phone">Phone</label>
+                <input
+                  id="areas-hero-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="(205) 555-0000"
+                />
+              </div>
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="areas-hero-email">Email</label>
+                <input
+                  id="areas-hero-email"
+                  name="email"
+                  type="email"
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="you@email.com"
+                />
+              </div>
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="areas-hero-city">City</label>
+                <input
+                  id="areas-hero-city"
+                  name="city"
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="e.g. Huntsville"
+                />
+              </div>
+              <div>
+                <label class="mb-1 block text-sm font-medium" for="areas-hero-message"
+                  >Message</label
+                >
+                <textarea
+                  id="areas-hero-message"
+                  name="message"
+                  rows="3"
+                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                  placeholder="Project details (placeholder)"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full rounded-lg bg-accent py-3 text-sm font-bold text-white hover:bg-accent-hover"
+              >
+                Submit Request
+              </button>
+              <p data-form-note class="hidden text-sm font-medium text-brand"></p>
+            </form>
           </div>
         </div>
       </section>
