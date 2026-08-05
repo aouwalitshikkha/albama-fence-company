@@ -1,0 +1,29 @@
+/*
+  Tailwind CLI source — build to css/main.css
+  npm run build:css  |  npm run watch:css
+*/
+
+@import "tailwindcss";
+
+/* Scan static site HTML + JS only (not fence-site-django) */
+@source "../../*.html";
+@source "../../js/**/*.js";
+
+@theme {
+  --color-brand: #1b4332;
+  --color-brand-dark: #0d1b12;
+  --color-brand-light: #d8f3dc;
+  --color-accent: #e85d04;
+  --color-accent-hover: #dc2f02;
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+}

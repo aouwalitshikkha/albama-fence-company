@@ -20,13 +20,29 @@ All content is **placeholder**. Text logo. Demo phone: **(205) 555-0199**.
 | `about.html` | Company story placeholders |
 | `contact.html` | Free estimate form + contact info |
 
-## Stack (HTML-only phase)
+## Stack
 
 - Plain HTML pages
-- Tailwind CSS v4 via CDN (`@tailwindcss/browser`)
-- Small `css/site.css` + `js/main.js` for menu, year, demo form
+- **Tailwind CSS v4 via CLI** (not CDN)
+- Brand tokens in `src/css/input.css` → built to `css/main.css`
+- `css/site.css` + `js/main.js` for menu, year, demo form
 - SEO head tags on every page (canonical, Open Graph, Twitter, JSON-LD)
-- No build step required for this phase
+
+### Tailwind CLI
+
+```powershell
+npm install
+npm run build:css    # one-shot → css/main.css
+npm run watch:css    # rebuild while editing HTML
+npm start            # local server :3000
+```
+
+| Path | Role |
+|------|------|
+| `src/css/input.css` | Source (`@import "tailwindcss"` + `@theme` brand colors) |
+| `css/main.css` | Built stylesheet linked on every page |
+| `css/site.css` | Extra non-utility styles |
+| `css/ckeditor-content.css` | Article/CKEditor body styles |
 
 ### SEO / head tags
 

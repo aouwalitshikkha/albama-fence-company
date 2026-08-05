@@ -1,8 +1,29 @@
+# Dependencies / build
 node_modules/
 dist/
+
+# Python virtualenvs — never commit or push
+venv/
+.venv/
+env/
+**/venv/
+**/.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+
+# Django local
+fence-site-django/media/*
+!fence-site-django/media/.gitkeep
+fence-site-django/staticfiles/
+
+# Env & editor
+.env
 .DS_Store
 Thumbs.db
 *.log
-.env
 .vscode/
 .idea/

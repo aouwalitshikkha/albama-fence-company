@@ -2,8 +2,14 @@
   "name": "alabamafencecompany",
   "version": "1.0.0",
   "private": true,
-  "description": "Alabama Fence Company — static HTML template (placeholder content)",
+  "description": "Alabama Fence Company — static HTML + Tailwind CLI",
   "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./src/css/input.css -o ./css/main.css",
+    "watch:css": "npx @tailwindcss/cli -i ./src/css/input.css -o ./css/main.css --watch",
     "start": "npx --yes serve . -p 3000"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.11",
+    "tailwindcss": "^4.1.11"
   }
 }
