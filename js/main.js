@@ -34,4 +34,134 @@
       form.reset();
     });
   });
+
+  // Gallery lightbox
+  (function initGalleryLightbox() {
+    const items = Array.prototype.slice.call(
+      document.querySelectorAll("[data-gallery-item]")
+    );
+    if (!items.length) return;
+
+    const lightbox = document.getElementById("gallery-lightbox");
+    if (!lightbox) return;
+
+    const stage = lightbox.querySelector("[data-lightbox-stage]");
+    const titleEl = lightbox.querySelector("[data-lightbox-title]");
+    const captionEl = lightbox.querySelector("[data-lightbox-caption]");
+    const counterEl = lightbox.querySelector("[data-lightbox-counter]");
+    const btnClose = lightbox.querySelector("[data-lightbox-close]");
+    const btnPrev = lightbox.querySelector("[data-lightbox-prev]");
+    const btnNext = lightbox.querySelector("[data-lightbox-next]");
+
+    let index = 0;
+
+    function getItemData(el) {
+      const img = el.querySelector("img");
+      const ph = el.querySelector(".ph-img");
+      const title =
+        el.getAttribute("data-title") ||
+        (el.querySelector("[data-gallery-title]") &&
+          el.querySelector("[data-gallery-title]").textContent.trim()) ||
+        (img && img.getAttribute("alt")) ||
+        "";
+      const caption =
+        el.getAttribute("data-caption") ||
+        (el.querySelector("[data-gallery-caption]") &&
+          el.querySelector("[data-gallery-caption]").textContent.trim()) ||
+        "";
+      const fullSrc =
+        el.getAttribute("data-full-src") ||
+        (img && (img.getAttribute("data-full-src") || img.getAttribute("src"))) ||
+        "";
+      const label =
+        el.getAttribute("data-label") ||
+        (ph && ph.getAttribute("data-label")) ||
+        "Project photo";
+
+      return { title: title, caption: caption, fullSrc: fullSrc, label: label };
+    }
+
+    function render() {
+      const data = getItemData(items[index]);
+      stage.innerHTML = "";
+
+      if (data.fullSrc) {
+        const image = document.createElement("img");
+        image.src = data.fullSrc;
+        image.alt = data.title || "Gallery image";
+        stage.appendChild(image);
+      } else {
+        const ph = document.createElement("div");
+        ph.className = "ph-img lightbox__placeholder";
+        ph.setAttribute("data-label", data.label);
+        stage.appendChild(ph);
+      }
+
+      if (titleEl) titleEl.textContent = data.title || "Project photo";
+      if (captionEl) {
+        captionEl.textContent = data.caption || "";
+        captionEl.style.display = data.caption ? "" : "none";
+      }
+      if (counterEl) {
+        counterEl.textContent = index + 1 + " / " + items.length;
+      }
+    }
+
+    function open(i) {
+      index = i;
+      render();
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lightbox-open");
+      if (btnClose) btnClose.focus();
+    }
+
+    function close() {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lightbox-open");
+    }
+
+    function prev() {
+      index = (index - 1 + items.length) % items.length;
+      render();
+    }
+
+    function next() {
+      index = (index + 1) % items.length;
+      render();
+    }
+
+    items.forEach(function (el, i) {
+      el.setAttribute("role", "button");
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("aria-haspopup", "dialog");
+
+      el.addEventListener("click", function () {
+        open(i);
+      });
+
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open(i);
+        }
+      });
+    });
+
+    if (btnClose) btnClose.addEventListener("click", close);
+    if (btnPrev) btnPrev.addEventListener("click", prev);
+    if (btnNext) btnNext.addEventListener("click", next);
+
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) close();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!lightbox.classList.contains("is-open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") next();
+    });
+  })();
 })();

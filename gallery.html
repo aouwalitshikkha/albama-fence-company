@@ -173,107 +173,228 @@
 
       <!--
         GALLERY GRID (dynamic later)
-        Loop gallery items: image, title?, caption?
+        Loop: image, title?, caption?, full image url?
+        Use data-gallery-item + data-full-src for real photos
       -->
       <section class="mx-auto max-w-7xl px-4 py-14 lg:py-16">
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Item -->
           <figure
-            class="card-hover group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            class="gallery-item card-hover overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            data-gallery-item
+            data-title="Privacy fence install"
+            data-caption="Huntsville, AL · Placeholder"
+            data-label="Privacy fence"
           >
-            <div class="ph-img aspect-[4/3]" data-label="Project photo"></div>
+            <div class="ph-img aspect-[4/3]" data-label="Privacy fence"></div>
             <figcaption class="p-4">
-              <h2 class="text-base font-bold text-brand">Privacy fence install</h2>
-              <p class="mt-1 text-sm text-slate-500">Huntsville, AL · Placeholder</p>
+              <h2 class="text-base font-bold text-brand" data-gallery-title>
+                Privacy fence install
+              </h2>
+              <p class="mt-1 text-sm text-slate-500" data-gallery-caption>
+                Huntsville, AL · Placeholder
+              </p>
+              <p class="mt-2 text-xs font-semibold text-accent">Click to enlarge</p>
             </figcaption>
           </figure>
 
           <figure
-            class="card-hover group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            class="gallery-item card-hover overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            data-gallery-item
+            data-title="Vinyl backyard fence"
+            data-caption="Madison, AL · Placeholder"
+            data-label="Vinyl fence"
           >
-            <div class="ph-img aspect-[4/3]" data-label="Project photo"></div>
+            <div class="ph-img aspect-[4/3]" data-label="Vinyl fence"></div>
             <figcaption class="p-4">
-              <h2 class="text-base font-bold text-brand">Vinyl backyard fence</h2>
-              <p class="mt-1 text-sm text-slate-500">Madison, AL · Placeholder</p>
+              <h2 class="text-base font-bold text-brand" data-gallery-title>
+                Vinyl backyard fence
+              </h2>
+              <p class="mt-1 text-sm text-slate-500" data-gallery-caption>
+                Madison, AL · Placeholder
+              </p>
+              <p class="mt-2 text-xs font-semibold text-accent">Click to enlarge</p>
             </figcaption>
           </figure>
 
           <figure
-            class="card-hover group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            class="gallery-item card-hover overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            data-gallery-item
+            data-title="Chain link perimeter"
+            data-caption="Decatur, AL · Placeholder"
+            data-label="Chain link"
           >
-            <div class="ph-img aspect-[4/3]" data-label="Project photo"></div>
+            <div class="ph-img aspect-[4/3]" data-label="Chain link"></div>
             <figcaption class="p-4">
-              <h2 class="text-base font-bold text-brand">Chain link perimeter</h2>
-              <p class="mt-1 text-sm text-slate-500">Decatur, AL · Placeholder</p>
+              <h2 class="text-base font-bold text-brand" data-gallery-title>
+                Chain link perimeter
+              </h2>
+              <p class="mt-1 text-sm text-slate-500" data-gallery-caption>
+                Decatur, AL · Placeholder
+              </p>
+              <p class="mt-2 text-xs font-semibold text-accent">Click to enlarge</p>
             </figcaption>
           </figure>
 
           <figure
-            class="card-hover group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            class="gallery-item card-hover overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            data-gallery-item
+            data-title="Aluminum front yard"
+            data-caption="Athens, AL · Placeholder"
+            data-label="Aluminum fence"
           >
-            <div class="ph-img aspect-[4/3]" data-label="Project photo"></div>
+            <div class="ph-img aspect-[4/3]" data-label="Aluminum fence"></div>
             <figcaption class="p-4">
-              <h2 class="text-base font-bold text-brand">Aluminum front yard</h2>
-              <p class="mt-1 text-sm text-slate-500">Athens, AL · Placeholder</p>
+              <h2 class="text-base font-bold text-brand" data-gallery-title>
+                Aluminum front yard
+              </h2>
+              <p class="mt-1 text-sm text-slate-500" data-gallery-caption>
+                Athens, AL · Placeholder
+              </p>
+              <p class="mt-2 text-xs font-semibold text-accent">Click to enlarge</p>
             </figcaption>
           </figure>
 
           <figure
-            class="card-hover group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            class="gallery-item card-hover overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            data-gallery-item
+            data-title="Driveway gate"
+            data-caption="Harvest, AL · Placeholder"
+            data-label="Driveway gate"
           >
-            <div class="ph-img aspect-[4/3]" data-label="Project photo"></div>
+            <div class="ph-img aspect-[4/3]" data-label="Driveway gate"></div>
             <figcaption class="p-4">
-              <h2 class="text-base font-bold text-brand">Driveway gate</h2>
-              <p class="mt-1 text-sm text-slate-500">Harvest, AL · Placeholder</p>
+              <h2 class="text-base font-bold text-brand" data-gallery-title>Driveway gate</h2>
+              <p class="mt-1 text-sm text-slate-500" data-gallery-caption>
+                Harvest, AL · Placeholder
+              </p>
+              <p class="mt-2 text-xs font-semibold text-accent">Click to enlarge</p>
             </figcaption>
           </figure>
 
           <figure
-            class="card-hover group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            class="gallery-item card-hover overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            data-gallery-item
+            data-title="Wood picket fence"
+            data-caption="Cullman, AL · Placeholder"
+            data-label="Picket fence"
           >
-            <div class="ph-img aspect-[4/3]" data-label="Project photo"></div>
+            <div class="ph-img aspect-[4/3]" data-label="Picket fence"></div>
             <figcaption class="p-4">
-              <h2 class="text-base font-bold text-brand">Wood picket fence</h2>
-              <p class="mt-1 text-sm text-slate-500">Cullman, AL · Placeholder</p>
+              <h2 class="text-base font-bold text-brand" data-gallery-title>
+                Wood picket fence
+              </h2>
+              <p class="mt-1 text-sm text-slate-500" data-gallery-caption>
+                Cullman, AL · Placeholder
+              </p>
+              <p class="mt-2 text-xs font-semibold text-accent">Click to enlarge</p>
             </figcaption>
           </figure>
 
           <figure
-            class="card-hover group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            class="gallery-item card-hover overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            data-gallery-item
+            data-title="Commercial lot fencing"
+            data-caption="Huntsville, AL · Placeholder"
+            data-label="Commercial fence"
           >
-            <div class="ph-img aspect-[4/3]" data-label="Project photo"></div>
+            <div class="ph-img aspect-[4/3]" data-label="Commercial fence"></div>
             <figcaption class="p-4">
-              <h2 class="text-base font-bold text-brand">Commercial lot fencing</h2>
-              <p class="mt-1 text-sm text-slate-500">Huntsville, AL · Placeholder</p>
+              <h2 class="text-base font-bold text-brand" data-gallery-title>
+                Commercial lot fencing
+              </h2>
+              <p class="mt-1 text-sm text-slate-500" data-gallery-caption>
+                Huntsville, AL · Placeholder
+              </p>
+              <p class="mt-2 text-xs font-semibold text-accent">Click to enlarge</p>
             </figcaption>
           </figure>
 
           <figure
-            class="card-hover group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            class="gallery-item card-hover overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            data-gallery-item
+            data-title="Fence repair"
+            data-caption="Florence, AL · Placeholder"
+            data-label="Fence repair"
           >
-            <div class="ph-img aspect-[4/3]" data-label="Project photo"></div>
+            <div class="ph-img aspect-[4/3]" data-label="Fence repair"></div>
             <figcaption class="p-4">
-              <h2 class="text-base font-bold text-brand">Fence repair</h2>
-              <p class="mt-1 text-sm text-slate-500">Florence, AL · Placeholder</p>
+              <h2 class="text-base font-bold text-brand" data-gallery-title>Fence repair</h2>
+              <p class="mt-1 text-sm text-slate-500" data-gallery-caption>
+                Florence, AL · Placeholder
+              </p>
+              <p class="mt-2 text-xs font-semibold text-accent">Click to enlarge</p>
             </figcaption>
           </figure>
 
           <figure
-            class="card-hover group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            class="gallery-item card-hover overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            data-gallery-item
+            data-title="Custom entry gate"
+            data-caption="Owens Cross Roads · Placeholder"
+            data-label="Custom gate"
           >
-            <div class="ph-img aspect-[4/3]" data-label="Project photo"></div>
+            <div class="ph-img aspect-[4/3]" data-label="Custom gate"></div>
             <figcaption class="p-4">
-              <h2 class="text-base font-bold text-brand">Custom entry gate</h2>
-              <p class="mt-1 text-sm text-slate-500">Owens Cross Roads · Placeholder</p>
+              <h2 class="text-base font-bold text-brand" data-gallery-title>
+                Custom entry gate
+              </h2>
+              <p class="mt-1 text-sm text-slate-500" data-gallery-caption>
+                Owens Cross Roads · Placeholder
+              </p>
+              <p class="mt-2 text-xs font-semibold text-accent">Click to enlarge</p>
             </figcaption>
           </figure>
         </div>
 
-        <!-- Optional empty state note for CMS -->
         <p class="mt-10 text-center text-sm text-slate-500">
-          Placeholder tiles only. When dynamic: loop gallery items from the database here.
+          Click any photo to open the large view. When dynamic, set
+          <code class="rounded bg-stone-200 px-1">data-full-src</code> or use an
+          <code class="rounded bg-stone-200 px-1">&lt;img&gt;</code> tag.
         </p>
       </section>
+
+      <!-- Lightbox modal -->
+      <div
+        id="gallery-lightbox"
+        class="lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        aria-label="Image preview"
+      >
+        <div class="lightbox__dialog">
+          <span class="lightbox__counter" data-lightbox-counter>1 / 1</span>
+          <button
+            type="button"
+            class="lightbox__close"
+            data-lightbox-close
+            aria-label="Close"
+          >
+            ×
+          </button>
+          <button
+            type="button"
+            class="lightbox__nav lightbox__nav--prev"
+            data-lightbox-prev
+            aria-label="Previous image"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            class="lightbox__nav lightbox__nav--next"
+            data-lightbox-next
+            aria-label="Next image"
+          >
+            ›
+          </button>
+          <div class="lightbox__stage" data-lightbox-stage></div>
+          <div class="lightbox__meta">
+            <h3 class="lightbox__title" data-lightbox-title>Project photo</h3>
+            <p class="lightbox__caption" data-lightbox-caption></p>
+          </div>
+        </div>
+      </div>
 
       <!-- CTA -->
       <section class="bg-accent">
