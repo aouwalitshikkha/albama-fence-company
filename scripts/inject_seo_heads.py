@@ -93,6 +93,15 @@ PAGES = {
         "path": "/blog.html",
         "type": "website",
     },
+    "faq.html": {
+        "title": "FAQ | Alabama Fence Company",
+        "description": (
+            "Frequently asked questions about fence installation, costs, timelines, permits, "
+            "and repairs in Alabama. Free estimates."
+        ),
+        "path": "/faq.html",
+        "type": "website",
+    },
     "blog-detail.html": {
         "title": "How to Prepare for Fence Installation | Alabama Fence Company",
         "description": (
@@ -200,6 +209,40 @@ def build_ld(page: str, meta: dict) -> str:
             "description": meta["description"],
             "url": url,
             "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE},
+        }
+    elif page == "faq.html":
+        data = {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "name": meta["title"],
+            "description": meta["description"],
+            "url": url,
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "What types of fences do you install?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "We install wood, vinyl, aluminum, ornamental, and chain-link fences for residential and commercial properties.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "Do you offer free estimates?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes. Free estimates are available for most projects. Call or use the form on our website.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "How long does fence installation usually take?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Most residential installs take about one to three days depending on length, material, terrain, and weather.",
+                    },
+                },
+            ],
         }
     else:
         data = {

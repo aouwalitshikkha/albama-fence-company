@@ -14,6 +14,7 @@ All content is **placeholder**. Text logo. Demo phone: **(205) 555-0199**.
 | `service-area-detail.html` | Single city/area detail **template** (demo: Huntsville) |
 | `blog.html` | Blog listing (featured + grid + pagination) |
 | `blog-detail.html` | Single post template (CKEditor body) |
+| `faq.html` | FAQ page with accordion + estimate form |
 | `gallery.html` | Project photo placeholders |
 | `service-areas.html` | City list for local SEO |
 | `about.html` | Company story placeholders |

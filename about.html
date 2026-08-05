@@ -260,26 +260,45 @@
                   placeholder="Your name"
                 />
               </div>
-              <div>
-                <label class="mb-1 block text-sm font-medium" for="about-phone">Phone</label>
-                <input
-                  id="about-phone"
-                  name="phone"
-                  type="tel"
-                  required
-                  class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  placeholder="(205) 555-0000"
-                />
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-sm font-medium" for="about-phone">Phone</label>
+                  <input
+                    id="about-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                    placeholder="(205) 555-0000"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1 block text-sm font-medium" for="about-email">Email</label>
+                  <input
+                    id="about-email"
+                    name="email"
+                    type="email"
+                    class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                    placeholder="you@email.com"
+                  />
+                </div>
               </div>
               <div>
-                <label class="mb-1 block text-sm font-medium" for="about-email">Email</label>
-                <input
-                  id="about-email"
-                  name="email"
-                  type="email"
+                <label class="mb-1 block text-sm font-medium" for="about-service">Service</label>
+                <select
+                  id="about-service"
+                  name="service"
                   class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  placeholder="you@email.com"
-                />
+                >
+                  <option value="">Select a service…</option>
+                  <option>Wood fencing</option>
+                  <option>Vinyl fencing</option>
+                  <option>Chain link</option>
+                  <option>Aluminum</option>
+                  <option>Gates</option>
+                  <option>Repair</option>
+                  <option>Other</option>
+                </select>
               </div>
               <div>
                 <label class="mb-1 block text-sm font-medium" for="about-message">Message</label>
@@ -701,6 +720,7 @@
             <li><a class="hover:text-orange-300" href="blog.html">Blog</a></li>
             <li><a class="hover:text-orange-300" href="service-areas.html">Service Areas</a></li>
             <li><a class="hover:text-orange-300" href="about.html">About</a></li>
+            <li><a class="hover:text-orange-300" href="faq.html">FAQ</a></li>
             <li><a class="hover:text-orange-300" href="contact.html">Contact</a></li>
           </ul>
         </div>
