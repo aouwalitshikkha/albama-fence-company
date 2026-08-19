@@ -10,7 +10,10 @@ from django.urls import include, path
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("blog/", include("blog.urls")),
-    # Marketing / static pages (home, about, contact, …)
+    path("services/", include("services.urls")),
+    path("service-areas/", include("locations.urls")),
+    path("gallery/", include("projects.urls")),
+    # Marketing / static pages (home, about, contact, FAQ)
     path("", include("static_page.urls")),
 ]
 

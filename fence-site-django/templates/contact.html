@@ -25,7 +25,9 @@
           </p>
           <ul class="mt-6 flex flex-wrap gap-2 text-xs font-semibold sm:text-sm">
             <li class="rounded-full bg-white/15 px-3 py-1.5">Free estimates</li>
-            <li class="rounded-full bg-white/15 px-3 py-1.5">Mon–Sat 8am–6pm</li>
+            {% if contact.hours_primary %}
+            <li class="rounded-full bg-white/15 px-3 py-1.5">{{ contact.hours_primary }}</li>
+            {% endif %}
             <li class="rounded-full bg-white/15 px-3 py-1.5">Huntsville &amp; North AL</li>
           </ul>
           <div class="mt-8 flex flex-wrap gap-3">
@@ -35,19 +37,21 @@
               >Request Estimate</a
             >
             <a
-              href="tel:+12055550199"
+              href="{{ contact.tel_href }}"
               class="rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20"
-              >Call (205) 555-0199</a
+              >Call {{ contact.phone }}</a
             >
           </div>
         </div>
       </section>
 
+      {% include "includes/trust_stats.html" %}
+
       <!-- Quick contact cards -->
       <section class="border-b border-stone-200 bg-white">
         <div class="mx-auto grid max-w-7xl gap-4 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
           <a
-            href="tel:+12055550199"
+            href="{{ contact.tel_href }}"
             class="card-hover group rounded-2xl border border-stone-200 bg-stone-50 p-5 shadow-sm"
           >
             <span
@@ -67,13 +71,15 @@
               Call or text
             </h2>
             <p class="mt-1 text-lg font-extrabold text-brand group-hover:text-accent">
-              (205) 555-0199
+              {{ contact.phone }}
             </p>
-            <p class="mt-1 text-xs text-slate-500">Demo phone number</p>
+            {% if contact.phone_note %}
+            <p class="mt-1 text-xs text-slate-500">{{ contact.phone_note }}</p>
+            {% endif %}
           </a>
 
           <a
-            href="mailto:info@alabamafencecompany.com"
+            href="{{ contact.mailto_href }}"
             class="card-hover group rounded-2xl border border-stone-200 bg-stone-50 p-5 shadow-sm"
           >
             <span
@@ -91,7 +97,7 @@
             </span>
             <h2 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Email</h2>
             <p class="mt-1 break-all text-sm font-extrabold text-brand group-hover:text-accent">
-              info@alabamafencecompany.com
+              {{ contact.email }}
             </p>
             <p class="mt-1 text-xs text-slate-500">We reply as soon as we can</p>
           </a>
@@ -120,9 +126,13 @@
               Office
             </h2>
             <p class="mt-1 text-sm font-extrabold text-brand">
-              123 Placeholder Rd<br />Huntsville, AL 35801
+              {% for line in contact.address_lines %}
+                {{ line }}{% if not forloop.last %}<br />{% endif %}
+              {% endfor %}
             </p>
-            <p class="mt-1 text-xs text-slate-500">By appointment</p>
+            {% if contact.address_note %}
+            <p class="mt-1 text-xs text-slate-500">{{ contact.address_note }}</p>
+            {% endif %}
           </div>
 
           <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5 shadow-sm">
@@ -140,8 +150,12 @@
               </svg>
             </span>
             <h2 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Hours</h2>
-            <p class="mt-1 text-sm font-extrabold text-brand">Mon–Sat: 8:00 am – 6:00 pm</p>
-            <p class="mt-1 text-xs text-slate-500">Sunday: Closed</p>
+            {% if contact.hours_primary %}
+            <p class="mt-1 text-sm font-extrabold text-brand">{{ contact.hours_primary }}</p>
+            {% endif %}
+            {% if contact.hours_secondary %}
+            <p class="mt-1 text-xs text-slate-500">{{ contact.hours_secondary }}</p>
+            {% endif %}
           </div>
         </div>
       </section>
@@ -163,12 +177,13 @@
             <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
               <h3 class="text-lg font-bold text-brand">Prefer to talk?</h3>
               <p class="mt-2 text-sm text-slate-600">
-                Many homeowners call for the fastest quote. We’re available Mon–Sat.
+                Many homeowners call for the fastest quote.
+                {% if contact.hours_primary %}We’re available {{ contact.hours_primary }}.{% endif %}
               </p>
               <a
-                href="tel:+12055550199"
+                href="{{ contact.tel_href }}"
                 class="mt-4 flex items-center justify-center rounded-xl bg-brand py-3 text-sm font-bold text-white hover:bg-brand-dark"
-                >Call (205) 555-0199</a
+                >Call {{ contact.phone }}</a
               >
             </div>
 
@@ -202,10 +217,18 @@
             <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
               <h3 class="text-lg font-bold text-brand">Service areas</h3>
               <p class="mt-2 text-sm text-slate-600">
-                Huntsville, Madison, Decatur, Athens, and more across North Alabama.
+                {% if contact_areas %}
+                  {% for area in contact_areas %}
+                    <a href="{{ area.get_absolute_url }}" class="font-medium text-brand hover:text-accent"
+                      >{{ area.name }}</a
+                    >{% if not forloop.last %}, {% endif %}
+                  {% endfor %}{% if contact_areas_more %}, and more across North Alabama{% endif %}.
+                {% else %}
+                  Serving communities across North Alabama.
+                {% endif %}
               </p>
               <a
-                href="service-areas.html"
+                href="{% url 'locations:home' %}"
                 class="mt-3 inline-block text-sm font-semibold text-accent hover:text-accent-hover"
                 >View all areas →</a
               >
@@ -221,20 +244,32 @@
             <div>
               <h2 class="text-2xl font-extrabold text-brand sm:text-3xl">Find us</h2>
               <p class="mt-2 text-slate-600">
-                Map placeholder — swap for a Google Maps embed of your office or service area.
+                {% if contact.map_embed %}
+                  Our office location.
+                {% else %}
+                  {{ contact.map_placeholder|default:"Map coming soon — add an embed in admin." }}
+                {% endif %}
               </p>
             </div>
+            {% if contact.map_url %}
             <a
-              href="https://maps.google.com"
+              href="{{ contact.map_url }}"
               target="_blank"
               rel="noopener noreferrer"
               class="text-sm font-semibold text-accent hover:text-accent-hover"
               >Open in Maps →</a
             >
+            {% endif %}
           </div>
+          {% if contact.map_embed %}
+          <div class="mt-8 min-h-72 overflow-hidden rounded-2xl border border-stone-200 shadow-sm [&>iframe]:h-72 [&>iframe]:w-full [&>iframe]:border-0">
+            {{ contact.map_embed|safe }}
+          </div>
+          {% else %}
           <div class="ph-map mt-8 min-h-72 rounded-2xl border border-stone-200 shadow-sm">
-            Map embed placeholder
+            {{ contact.map_placeholder|default:"Map embed placeholder" }}
           </div>
+          {% endif %}
         </div>
       </section>
 
@@ -249,9 +284,9 @@
           </div>
           <div class="flex flex-wrap gap-3">
             <a
-              href="tel:+12055550199"
+              href="{{ contact.tel_href }}"
               class="rounded-lg bg-white px-5 py-3 text-sm font-bold text-accent hover:bg-stone-100"
-              >(205) 555-0199</a
+              >{{ contact.phone }}</a
             >
             <a
               href="#contact-form"

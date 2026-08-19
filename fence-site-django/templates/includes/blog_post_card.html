@@ -1,0 +1,44 @@
+{% comment %}
+  Blog post card for grids (list, related, home).
+  Expects: post
+  Optional: card_class (extra classes on article)
+{% endcomment %}
+<article
+  class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm {{ card_class|default:'' }}"
+>
+  <a href="{{ post.get_absolute_url }}" class="block overflow-hidden" tabindex="-1" aria-hidden="true">
+    {% if post.image %}
+    <img
+      src="{{ post.image.url }}"
+      alt=""
+      class="aspect-[16/10] w-full object-cover transition duration-300 hover:scale-[1.02]"
+      loading="lazy"
+    />
+    {% else %}
+    <div class="ph-img aspect-[16/10]" data-label="{{ post.title|truncatechars:28 }}"></div>
+    {% endif %}
+  </a>
+  <div class="flex flex-1 flex-col p-5">
+    <div class="flex flex-wrap items-center gap-2">
+      {% if post.category %}
+      <span class="text-[11px] font-bold uppercase tracking-wide text-accent">
+        {{ post.category.name }}
+      </span>
+      {% endif %}
+      <time
+        class="text-xs font-medium uppercase tracking-wide text-slate-500"
+        datetime="{{ post.created_at|date:'Y-m-d' }}"
+        >{{ post.created_at|date:"M j, Y" }}</time
+      >
+    </div>
+    <h2 class="mt-2 text-lg font-bold text-brand">
+      <a href="{{ post.get_absolute_url }}" class="hover:text-accent">{{ post.title }}</a>
+    </h2>
+    <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{{ post.get_excerpt }}</p>
+    <a
+      href="{{ post.get_absolute_url }}"
+      class="mt-4 inline-flex text-sm font-semibold text-accent transition hover:text-accent-hover"
+      >Read more →</a
+    >
+  </div>
+</article>

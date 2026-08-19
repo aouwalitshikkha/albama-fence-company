@@ -24,6 +24,9 @@ INSTALLED_APPS = [
     "ckeditor",
     # Local apps
     "blog",
+    "services",
+    "locations",
+    "projects",
     "static_page",
 ]
 
@@ -53,6 +56,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.media",
                 "django.template.context_processors.static",
+                "static_page.context_processors.contact_info",
             ],
         },
     },

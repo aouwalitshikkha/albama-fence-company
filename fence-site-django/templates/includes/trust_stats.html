@@ -1,0 +1,48 @@
+{% comment %}
+  Shared trust stats from SiteSettings (years, projects, rating, warranty).
+
+  Usage:
+    {% include "includes/trust_stats.html" %}
+    {% include "includes/trust_stats.html" with value_class="text-3xl font-extrabold text-brand" pad_class="py-10" %}
+    {% include "includes/trust_stats.html" with layout="cards" %}
+
+  Options:
+    layout        — "strip" (default full-width section) | "cards" (bordered cards, no section)
+    value_class   — value text classes
+    label_class   — label text classes
+    pad_class     — vertical padding on the grid (strip only)
+    section_class — outer section classes (strip only)
+{% endcomment %}
+{% with layout=layout|default:"strip" %}
+{% if layout == "cards" %}
+  <div class="grid grid-cols-2 gap-4">
+    {% for stat in site_settings.trust_stats %}
+    <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+      <p class="{{ value_class|default:'text-2xl font-extrabold text-brand' }}">
+        {{ stat.value }}
+      </p>
+      <p class="{{ label_class|default:'mt-1 text-sm text-slate-600' }}">
+        {{ stat.label }}
+      </p>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <section class="{{ section_class|default:'border-b border-stone-200 bg-white' }}">
+    <div
+      class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 {{ pad_class|default:'py-8' }} sm:grid-cols-4"
+    >
+      {% for stat in site_settings.trust_stats %}
+      <div class="text-center">
+        <p class="{{ value_class|default:'text-2xl font-extrabold text-brand' }}">
+          {{ stat.value }}
+        </p>
+        <p class="{{ label_class|default:'mt-1 text-sm text-slate-500' }}">
+          {{ stat.label }}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% endwith %}

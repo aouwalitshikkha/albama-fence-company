@@ -36,9 +36,9 @@
                 >Get Free Estimate</a
               >
               <a
-                href="tel:+12055550199"
+                href="{{ contact.tel_href }}"
                 class="rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20"
-                >Call (205) 555-0199</a
+                >Call {{ contact.phone }}</a
               >
             </div>
           </div>
@@ -53,25 +53,28 @@
         </div>
       </section>
 
-      <!-- FAQ list (CMS-ready Q&A pairs later) -->
+      {% include "includes/trust_stats.html" %}
+
+      <!-- FAQ list (from FAQ model / admin) -->
       <section class="mx-auto max-w-3xl px-4 py-14 lg:py-16">
         <div class="text-center">
           <h2 class="text-2xl font-extrabold text-brand sm:text-3xl">Common questions</h2>
           <p class="mt-2 text-slate-600">
-            Placeholder answers — replace with real FAQs from your CMS.
+            Answers about fencing, estimates, and install — managed from the site admin.
           </p>
         </div>
 
         <div class="mt-10 space-y-3">
+          {% for faq in faqs %}
           <details
             class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
-            open
+            {% if faq.open_by_default %}open{% endif %}
           >
             <summary
               class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
             >
               <span class="flex items-center justify-between gap-4">
-                What types of fences do you install?
+                {{ faq.question }}
                 <span
                   class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
                   aria-hidden="true"
@@ -79,222 +82,25 @@
                 >
               </span>
             </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              We install wood, vinyl, aluminum, ornamental, and chain-link fences for residential
-              and commercial properties. Our team helps you choose the best material for privacy,
-              security, budget, and style. (Placeholder.)
-            </p>
+            <div class="mt-3 text-sm leading-relaxed text-slate-600 prose-faq">
+              {{ faq.answer|linebreaks }}
+            </div>
           </details>
-
-          <details
-            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
-          >
-            <summary
-              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
-            >
-              <span class="flex items-center justify-between gap-4">
-                Do you offer free estimates?
-                <span
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
-                  aria-hidden="true"
-                  >+</span
-                >
-              </span>
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              Yes. Free estimates are available for most projects. Call
-              <a href="tel:+12055550199" class="font-semibold text-accent hover:text-accent-hover"
-                >(205) 555-0199</a
-              >
-              or use the form on this page. (Placeholder.)
-            </p>
-          </details>
-
-          <details
-            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
-          >
-            <summary
-              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
-            >
-              <span class="flex items-center justify-between gap-4">
-                How long does fence installation usually take?
-                <span
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
-                  aria-hidden="true"
-                  >+</span
-                >
-              </span>
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              Most residential installs take about one to three days, depending on length,
-              material, terrain, and weather. Larger or custom jobs may take longer. We’ll give you
-              a clear timeline with your quote. (Placeholder.)
-            </p>
-          </details>
-
-          <details
-            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
-          >
-            <summary
-              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
-            >
-              <span class="flex items-center justify-between gap-4">
-                Can you repair my existing fence?
-                <span
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
-                  aria-hidden="true"
-                  >+</span
-                >
-              </span>
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              Yes. We repair leaning posts, damaged panels, broken gates, and storm damage.
-              Sometimes a repair is enough; if replacement is smarter, we’ll say so honestly.
-              (Placeholder.)
-            </p>
-          </details>
-
-          <details
-            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
-          >
-            <summary
-              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
-            >
-              <span class="flex items-center justify-between gap-4">
-                Do you install gates?
-                <span
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
-                  aria-hidden="true"
-                  >+</span
-                >
-              </span>
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              Yes. Walk gates, driveway gates, and custom entries matched to your fence material.
-              Manual and automated options can be discussed on your estimate. (Placeholder.)
-            </p>
-          </details>
-
-          <details
-            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
-          >
-            <summary
-              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
-            >
-              <span class="flex items-center justify-between gap-4">
-                Do I need a permit for a new fence?
-                <span
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
-                  aria-hidden="true"
-                  >+</span
-                >
-              </span>
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              Permit rules vary by city and HOA in Alabama. We can help you understand typical
-              requirements during the estimate process. Always check local codes before install.
-              (Placeholder.)
-            </p>
-          </details>
-
-          <details
-            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
-          >
-            <summary
-              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
-            >
-              <span class="flex items-center justify-between gap-4">
-                Do you offer financing or military discounts?
-                <span
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
-                  aria-hidden="true"
-                  >+</span
-                >
-              </span>
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              Financing options and military discounts are listed as available for this demo.
-              Mention any discount when you request your estimate. Terms are placeholders until you
-              connect real offers.
-            </p>
-          </details>
-
-          <details
-            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
-          >
-            <summary
-              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
-            >
-              <span class="flex items-center justify-between gap-4">
-                What warranty do you provide?
-                <span
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
-                  aria-hidden="true"
-                  >+</span
-                >
-              </span>
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              We advertise a 1-year workmanship warranty on this demo site. Material warranties
-              depend on the manufacturer. Final warranty details will be confirmed on your proposal.
-              (Placeholder.)
-            </p>
-          </details>
-
-          <details
-            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
-          >
-            <summary
-              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
-            >
-              <span class="flex items-center justify-between gap-4">
-                How soon can you start my project?
-                <span
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
-                  aria-hidden="true"
-                  >+</span
-                >
-              </span>
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              Timing depends on material availability and current schedule. Once your estimate is
-              approved, we’ll confirm an install date and keep you updated. (Placeholder.)
-            </p>
-          </details>
-
-          <details
-            class="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm open:shadow-md"
-          >
-            <summary
-              class="cursor-pointer list-none text-left text-base font-bold text-brand marker:content-none [&::-webkit-details-marker]:hidden"
-            >
-              <span class="flex items-center justify-between gap-4">
-                Which areas do you serve?
-                <span
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45"
-                  aria-hidden="true"
-                  >+</span
-                >
-              </span>
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              We serve Huntsville, Madison, Decatur, Athens, and surrounding North Alabama
-              communities.
-              <a href="service-areas.html" class="font-semibold text-accent hover:text-accent-hover"
-                >View service areas</a
-              >. Don’t see your city? Call — we may still cover you.
-            </p>
-          </details>
+          {% empty %}
+          <p class="rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center text-sm text-slate-500">
+            No FAQs published yet. Add them in the admin under <strong>FAQs</strong>.
+          </p>
+          {% endfor %}
         </div>
 
         <p class="mt-10 text-center text-sm text-slate-600">
           Still have questions?
-          <a href="contact.html" class="font-semibold text-accent hover:text-accent-hover"
+          <a href="{% url 'static_page:contact' %}" class="font-semibold text-accent hover:text-accent-hover"
             >Contact us</a
           >
           or call
-          <a href="tel:+12055550199" class="font-semibold text-accent hover:text-accent-hover"
-            >(205) 555-0199</a
+          <a href="{{ contact.tel_href }}" class="font-semibold text-accent hover:text-accent-hover"
+            >{{ contact.phone }}</a
           >.
         </p>
       </section>
@@ -315,9 +121,9 @@
               >Free Estimate</a
             >
             <a
-              href="tel:+12055550199"
+              href="{{ contact.tel_href }}"
               class="rounded-lg border-2 border-white px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
-              >(205) 555-0199</a
+              >{{ contact.phone }}</a
             >
           </div>
         </div>

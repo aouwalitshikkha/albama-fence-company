@@ -29,10 +29,9 @@ class PostAdmin(admin.ModelAdmin):
         "updated_at",
     )
     list_filter = ("status", "category", "created_at")
-    search_fields = ("title", "body", "meta_description")
+    search_fields = ("title", "body", "meta_description", "slug")
     prepopulated_fields = {"slug": ("title",)}
     date_hierarchy = "created_at"
-    readonly_fields = ("created_at", "updated_at")
     fieldsets = (
         (
             None,
@@ -60,13 +59,6 @@ class PostAdmin(admin.ModelAdmin):
             {
                 "classes": ("collapse",),
                 "fields": ("meta_title", "meta_description"),
-            },
-        ),
-        (
-            "Timestamps",
-            {
-                "classes": ("collapse",),
-                "fields": ("created_at", "updated_at"),
             },
         ),
     )

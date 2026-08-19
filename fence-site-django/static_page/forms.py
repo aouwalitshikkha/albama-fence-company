@@ -54,7 +54,7 @@ class EstimateRequestForm(forms.ModelForm):
                 attrs={
                     "class": INPUT_CLASS,
                     "rows": 3,
-                    "placeholder": "Project details (placeholder)",
+                    "placeholder": "Property city, approximate length, style ideas…",
                 }
             ),
         }

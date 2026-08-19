@@ -8,18 +8,25 @@
 <div
   class="mt-6 rounded-2xl border border-brand/20 bg-brand-light/50 p-6 text-center sm:p-8"
   role="status"
+  aria-live="polite"
 >
+  <div
+    class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand text-lg font-bold text-white"
+    aria-hidden="true"
+  >
+    ✓
+  </div>
   <p class="text-lg font-extrabold text-brand">Thank you!</p>
-  <p class="mt-2 text-sm text-slate-600">
+  <p class="mt-2 text-sm leading-relaxed text-slate-600">
     {{ estimate_success_message|default:"Your estimate request was received. We’ll follow up soon." }}
   </p>
 </div>
 {% else %}
-<form class="relative mt-6 space-y-4" method="post" action="" novalidate>
+<form class="estimate-form relative mt-6 space-y-4" method="post" action="" novalidate>
   {% csrf_token %}
 
   {% if estimate_form.non_field_errors %}
-  <div class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+  <div class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
     {{ estimate_form.non_field_errors }}
   </div>
   {% endif %}
@@ -33,61 +40,64 @@
   </div>
 
   <div>
-    <label class="mb-1 block text-sm font-medium" for="id_{{ estimate_form_prefix }}_name"
-      >Name</label
+    <label class="mb-1.5 block text-sm" for="id_{{ estimate_form_prefix }}_name"
+      >Name <span class="text-accent">*</span></label
     >
     {{ estimate_form.name }}
     {% if estimate_form.name.errors %}
-    <p class="mt-1 text-xs text-red-600">{{ estimate_form.name.errors.0 }}</p>
+    <p class="field-error">{{ estimate_form.name.errors.0 }}</p>
     {% endif %}
   </div>
 
   <div class="grid gap-4 sm:grid-cols-2">
     <div>
-      <label class="mb-1 block text-sm font-medium" for="id_{{ estimate_form_prefix }}_phone"
-        >Phone</label
+      <label class="mb-1.5 block text-sm" for="id_{{ estimate_form_prefix }}_phone"
+        >Phone <span class="text-accent">*</span></label
       >
       {{ estimate_form.phone }}
       {% if estimate_form.phone.errors %}
-      <p class="mt-1 text-xs text-red-600">{{ estimate_form.phone.errors.0 }}</p>
+      <p class="field-error">{{ estimate_form.phone.errors.0 }}</p>
       {% endif %}
     </div>
     <div>
-      <label class="mb-1 block text-sm font-medium" for="id_{{ estimate_form_prefix }}_email"
-        >Email</label
+      <label class="mb-1.5 block text-sm" for="id_{{ estimate_form_prefix }}_email"
+        >Email <span class="font-normal text-slate-400">(optional)</span></label
       >
       {{ estimate_form.email }}
       {% if estimate_form.email.errors %}
-      <p class="mt-1 text-xs text-red-600">{{ estimate_form.email.errors.0 }}</p>
+      <p class="field-error">{{ estimate_form.email.errors.0 }}</p>
       {% endif %}
     </div>
   </div>
 
   <div>
-    <label class="mb-1 block text-sm font-medium" for="id_{{ estimate_form_prefix }}_service"
-      >Service</label
+    <label class="mb-1.5 block text-sm" for="id_{{ estimate_form_prefix }}_service"
+      >Service needed</label
     >
     {{ estimate_form.service }}
     {% if estimate_form.service.errors %}
-    <p class="mt-1 text-xs text-red-600">{{ estimate_form.service.errors.0 }}</p>
+    <p class="field-error">{{ estimate_form.service.errors.0 }}</p>
     {% endif %}
   </div>
 
   <div>
-    <label class="mb-1 block text-sm font-medium" for="id_{{ estimate_form_prefix }}_message"
-      >Message</label
+    <label class="mb-1.5 block text-sm" for="id_{{ estimate_form_prefix }}_message"
+      >Project details <span class="font-normal text-slate-400">(optional)</span></label
     >
     {{ estimate_form.message }}
     {% if estimate_form.message.errors %}
-    <p class="mt-1 text-xs text-red-600">{{ estimate_form.message.errors.0 }}</p>
+    <p class="field-error">{{ estimate_form.message.errors.0 }}</p>
     {% endif %}
   </div>
 
   <button
     type="submit"
-    class="w-full rounded-lg bg-accent py-3 text-sm font-bold text-white hover:bg-accent-hover"
+    class="w-full rounded-lg bg-accent py-3 text-sm font-bold text-white shadow-sm transition hover:bg-accent-hover active:scale-[0.99]"
   >
-    Submit Request
+    Submit free estimate request
   </button>
+  <p class="text-center text-xs text-slate-500">
+    We’ll follow up by phone. No spam — local Alabama crew.
+  </p>
 </form>
 {% endif %}

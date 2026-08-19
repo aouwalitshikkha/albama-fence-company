@@ -5,6 +5,8 @@
   "description": "Alabama Fence Company — static HTML + Tailwind CLI",
   "scripts": {
     "build:css": "npx @tailwindcss/cli -i ./src/css/input.css -o ./css/main.css",
+    "copy:css": "node -e \"const fs=require('fs');const p=require('path');const srcDir='css';const destDir=p.join('fence-site-django','static','css');fs.mkdirSync(destDir,{recursive:true});for (const f of fs.readdirSync(srcDir).filter(n=>n.endsWith('.css'))) {fs.copyFileSync(p.join(srcDir,f),p.join(destDir,f));console.log('Copied',p.join(srcDir,f),'→',p.join(destDir,f));}\"",
+    "build": "npm run build:css && npm run copy:css",
     "watch:css": "npx @tailwindcss/cli -i ./src/css/input.css -o ./css/main.css --watch",
     "start": "npx --yes serve . -p 3000"
   },

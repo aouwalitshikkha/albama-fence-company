@@ -6,12 +6,18 @@ from .models import Category, Post
 
 
 def published_posts_qs():
-    """Published posts only."""
+    """Published posts only, newest first."""
     return Post.objects.filter(status=Post.Status.PUBLISHED).select_related("category")
 
 
 class BlogHomeView(EstimateFormMixin, ListView):
-    """Blog listing page — /blog/"""
+    """
+    Blog listing — /blog/
+
+    - Category filter via ?category=<slug>
+    - Page 1: first post as featured, rest in grid
+    - Paginated (9 per page)
+    """
 
     model = Post
     template_name = "blog.html"
@@ -28,14 +34,28 @@ class BlogHomeView(EstimateFormMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        posts = list(context["posts"])
+        page_obj = context.get("page_obj")
+        is_first_page = page_obj is None or page_obj.number == 1
+        active = self.request.GET.get("category", "")
+
         context["categories"] = Category.objects.all()
-        context["active_category"] = self.request.GET.get("category", "")
+        context["active_category"] = active
         context["page_title"] = "Fence Tips & Blog"
+
+        # Featured = newest on page 1 only (when no empty list)
+        if is_first_page and posts:
+            context["featured_post"] = posts[0]
+            context["grid_posts"] = posts[1:]
+        else:
+            context["featured_post"] = None
+            context["grid_posts"] = posts
+
         return context
 
 
 class BlogDetailView(DetailView):
-    """Single post page — /blog/<slug>/"""
+    """Single post — /blog/<slug>/"""
 
     model = Post
     template_name = "blog-detail.html"

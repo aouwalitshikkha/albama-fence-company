@@ -24,9 +24,19 @@ def estimate_read_time_minutes(html: str) -> int:
 class Category(models.Model):
     """Optional blog category (e.g. Tips & guides)."""
 
-    name = models.CharField(max_length=100)
-    slug = models.SlugField(max_length=120, unique=True)
-    description = models.TextField(blank=True)
+    name = models.CharField(
+        max_length=100,
+        help_text="Category name shown on the blog list and post cards.",
+    )
+    slug = models.SlugField(
+        max_length=120,
+        unique=True,
+        help_text="URL slug. Leave blank to auto-generate from the name.",
+    )
+    description = models.TextField(
+        blank=True,
+        help_text="Optional short description of this category.",
+    )
     meta_title = models.CharField(
         max_length=255,
         blank=True,
@@ -67,8 +77,15 @@ class Post(models.Model):
         DRAFT = "draft", "Draft"
         PUBLISHED = "published", "Published"
 
-    title = models.CharField(max_length=255)
-    slug = models.SlugField(max_length=280, unique=True)
+    title = models.CharField(
+        max_length=255,
+        help_text="Post title shown on the blog list and detail page.",
+    )
+    slug = models.SlugField(
+        max_length=280,
+        unique=True,
+        help_text="URL slug. Leave blank to auto-generate from the title.",
+    )
     body = RichTextField(
         help_text="Full article content (django-ckeditor RichTextField).",
     )
@@ -84,12 +101,14 @@ class Post(models.Model):
         null=True,
         blank=True,
         related_name="posts",
+        help_text="Optional category for filtering on the blog list.",
     )
     status = models.CharField(
         max_length=20,
         choices=Status.choices,
         default=Status.DRAFT,
         db_index=True,
+        help_text="Only Published posts appear on the site.",
     )
     learn_points = models.TextField(
         blank=True,
@@ -105,8 +124,14 @@ class Post(models.Model):
         blank=True,
         help_text="Optional SEO meta description.",
     )
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        help_text="Set automatically when the post is created.",
+    )
+    updated_at = models.DateTimeField(
+        auto_now=True,
+        help_text="Set automatically on each save.",
+    )
 
     class Meta:
         ordering = ["-created_at"]
@@ -152,8 +177,12 @@ class Post(models.Model):
     def get_seo_description(self):
         if self.meta_description:
             return self.meta_description
+        return self.get_excerpt(160)
+
+    def get_excerpt(self, max_length=160):
+        """Plain-text excerpt for cards and meta description."""
         text = strip_tags(self.body or "")
         text = re.sub(r"\s+", " ", text).strip()
-        if len(text) <= 160:
+        if len(text) <= max_length:
             return text
-        return text[:157].rstrip() + "..."
+        return text[: max_length - 3].rstrip() + "..."

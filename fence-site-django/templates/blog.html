@@ -4,15 +4,15 @@
 {% block seo_head %}
     <title>Fence Tips & Blog | Alabama Fence Company</title>
     <meta name="description" content="Fence installation tips, material guides, and local advice from Alabama Fence Company." />
-<meta property="og:type" content="website" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="Fence Tips & Blog | Alabama Fence Company" />
     <meta property="og:description" content="Fence installation tips, material guides, and local advice from Alabama Fence Company." />
-<meta name="twitter:title" content="Fence Tips & Blog | Alabama Fence Company" />
+    <meta name="twitter:title" content="Fence Tips & Blog | Alabama Fence Company" />
     <meta name="twitter:description" content="Fence installation tips, material guides, and local advice from Alabama Fence Company." />
 {% endblock %}
 
 {% block content %}
-<!-- Hero + estimate form -->
+      <!-- Hero + estimate form -->
       <section class="ph-hero relative text-white">
         <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
           <div>
@@ -21,14 +21,9 @@
               Fence tips &amp; advice
             </h1>
             <p class="mt-4 max-w-2xl text-lg text-white/85">
-              Guides on materials, prep, and maintenance for Alabama homeowners. Posts load from
-              your CMS later — one listing page, one detail template.
+              Guides on materials, prep, and maintenance for Alabama homeowners — written by our
+              local fencing team.
             </p>
-            <ul class="mt-6 flex flex-wrap gap-2 text-xs font-semibold sm:text-sm">
-              <li class="rounded-full bg-white/15 px-3 py-1.5">Free Estimates</li>
-              <li class="rounded-full bg-white/15 px-3 py-1.5">Local Alabama tips</li>
-              <li class="rounded-full bg-white/15 px-3 py-1.5">Material guides</li>
-            </ul>
             <div class="mt-8 flex flex-wrap gap-3">
               <a
                 href="#blog-estimate"
@@ -36,9 +31,9 @@
                 >Get Free Estimate</a
               >
               <a
-                href="tel:+12055550199"
+                href="{{ contact.tel_href }}"
                 class="rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20"
-                >Call (205) 555-0199</a
+                >Call {{ contact.phone }}</a
               >
             </div>
           </div>
@@ -48,235 +43,142 @@
             class="rounded-2xl bg-white p-6 text-slate-900 shadow-xl sm:p-8"
           >
             <h2 class="text-xl font-bold text-brand">Request a Free Estimate</h2>
-{% include "includes/estimate_form.html" %}
+            {% include "includes/estimate_form.html" %}
           </div>
         </div>
       </section>
 
-      <!--
-        BLOG LIST (dynamic later)
-        Loop posts: image, title, slug, excerpt, date, optional category
-      -->
       <section class="mx-auto max-w-7xl px-4 py-14 lg:py-16">
-        <!-- Featured post -->
+        {% if categories %}
+        <div class="mb-8 flex flex-wrap items-center gap-2">
+          <a
+            href="{% url 'blog:home' %}"
+            class="rounded-full px-3 py-1.5 text-xs font-semibold {% if not active_category %}bg-brand text-white{% else %}border border-stone-200 bg-white text-slate-700 hover:border-brand/30{% endif %}"
+            >All</a
+          >
+          {% for cat in categories %}
+          <a
+            href="{% url 'blog:home' %}?category={{ cat.slug }}"
+            class="rounded-full px-3 py-1.5 text-xs font-semibold {% if active_category == cat.slug %}bg-brand text-white{% else %}border border-stone-200 bg-white text-slate-700 hover:border-brand/30{% endif %}"
+            >{{ cat.name }}</a
+          >
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if featured_post %}
         <article
           class="card-hover overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:grid lg:grid-cols-2"
         >
-          <a href="blog-detail.html" class="block">
-            <div class="ph-img min-h-56 lg:h-full lg:min-h-[20rem]" data-label="Featured post"></div>
+          <a href="{{ featured_post.get_absolute_url }}" class="block">
+            {% if featured_post.image %}
+            <img
+              src="{{ featured_post.image.url }}"
+              alt="{{ featured_post.title }}"
+              class="min-h-56 w-full object-cover lg:h-full lg:min-h-[20rem]"
+            />
+            {% else %}
+            <div
+              class="ph-img min-h-56 lg:h-full lg:min-h-[20rem]"
+              data-label="{{ featured_post.title|truncatechars:32 }}"
+            ></div>
+            {% endif %}
           </a>
           <div class="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
             <span
               class="w-fit rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-accent"
-              >Featured</span
+              >{% if featured_post.category %}{{ featured_post.category.name }}{% else %}Featured{% endif %}</span
             >
-            <time class="mt-3 text-xs font-medium uppercase tracking-wide text-slate-500"
-              >May 28, 2025</time
+            <time
+              class="mt-3 text-xs font-medium uppercase tracking-wide text-slate-500"
+              datetime="{{ featured_post.created_at|date:'Y-m-d' }}"
+              >{{ featured_post.created_at|date:"M j, Y" }}</time
             >
             <h2 class="mt-2 text-2xl font-extrabold text-brand sm:text-3xl">
-              <a href="blog-detail.html" class="hover:text-accent"
-                >How to Prepare for Fence Installation</a
+              <a href="{{ featured_post.get_absolute_url }}" class="hover:text-accent"
+                >{{ featured_post.title }}</a
               >
             </h2>
-            <p class="mt-3 text-slate-600">
-              Steps to take before install day — property lines, utilities, yard prep, and what
-              to expect from our crew. (Placeholder excerpt.)
+            <p class="mt-3 text-slate-600">{{ featured_post.get_excerpt }}</p>
+            <p class="mt-2 text-xs text-slate-500">
+              {{ featured_post.read_time_minutes }} min read
             </p>
             <a
-              href="blog-detail.html"
+              href="{{ featured_post.get_absolute_url }}"
               class="mt-6 inline-flex text-sm font-semibold text-accent hover:text-accent-hover"
               >Read article →</a
             >
           </div>
         </article>
+        {% endif %}
 
-        <!-- Post grid -->
+        {% if grid_posts %}
         <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <article
-            class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
-          >
-            <a href="blog-detail.html" class="block">
-              <div class="ph-img aspect-[16/10]" data-label="Blog image"></div>
-            </a>
-            <div class="flex flex-1 flex-col p-5">
-              <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
-                >Jan 15, 2025</time
-              >
-              <h2 class="mt-2 text-lg font-bold text-brand">
-                <a href="blog-detail.html" class="hover:text-accent"
-                  >3 Key Benefits of Working With Professional Fence Builders</a
-                >
-              </h2>
-              <p class="mt-2 flex-1 text-sm text-slate-600">
-                Why hiring pros saves time, avoids permit issues, and improves longevity.
-              </p>
-              <a
-                href="blog-detail.html"
-                class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
-                >Read more →</a
-              >
-            </div>
-          </article>
-
-          <article
-            class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
-          >
-            <a href="blog-detail.html" class="block">
-              <div class="ph-img aspect-[16/10]" data-label="Blog image"></div>
-            </a>
-            <div class="flex flex-1 flex-col p-5">
-              <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
-                >Aug 20, 2024</time
-              >
-              <h2 class="mt-2 text-lg font-bold text-brand">
-                <a href="blog-detail.html" class="hover:text-accent"
-                  >Choosing the Right Fencing Material for Your Needs</a
-                >
-              </h2>
-              <p class="mt-2 flex-1 text-sm text-slate-600">
-                Wood vs vinyl vs chain link vs aluminum — a quick guide for Alabama homes.
-              </p>
-              <a
-                href="blog-detail.html"
-                class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
-                >Read more →</a
-              >
-            </div>
-          </article>
-
-          <article
-            class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
-          >
-            <a href="blog-detail.html" class="block">
-              <div class="ph-img aspect-[16/10]" data-label="Blog image"></div>
-            </a>
-            <div class="flex flex-1 flex-col p-5">
-              <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
-                >Mar 14, 2024</time
-              >
-              <h2 class="mt-2 text-lg font-bold text-brand">
-                <a href="blog-detail.html" class="hover:text-accent"
-                  >Popular Fence Design Ideas for a Modern Home</a
-                >
-              </h2>
-              <p class="mt-2 flex-1 text-sm text-slate-600">
-                Style ideas that boost curb appeal while keeping privacy and security.
-              </p>
-              <a
-                href="blog-detail.html"
-                class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
-                >Read more →</a
-              >
-            </div>
-          </article>
-
-          <article
-            class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
-          >
-            <a href="blog-detail.html" class="block">
-              <div class="ph-img aspect-[16/10]" data-label="Blog image"></div>
-            </a>
-            <div class="flex flex-1 flex-col p-5">
-              <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
-                >Aug 7, 2023</time
-              >
-              <h2 class="mt-2 text-lg font-bold text-brand">
-                <a href="blog-detail.html" class="hover:text-accent"
-                  >Things to Know About Installing Chain Link Fencing</a
-                >
-              </h2>
-              <p class="mt-2 flex-1 text-sm text-slate-600">
-                Cost, durability, and when chain link is the smart choice.
-              </p>
-              <a
-                href="blog-detail.html"
-                class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
-                >Read more →</a
-              >
-            </div>
-          </article>
-
-          <article
-            class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
-          >
-            <a href="blog-detail.html" class="block">
-              <div class="ph-img aspect-[16/10]" data-label="Blog image"></div>
-            </a>
-            <div class="flex flex-1 flex-col p-5">
-              <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
-                >Jun 2, 2023</time
-              >
-              <h2 class="mt-2 text-lg font-bold text-brand">
-                <a href="blog-detail.html" class="hover:text-accent"
-                  >How Long Does a New Fence Last?</a
-                >
-              </h2>
-              <p class="mt-2 flex-1 text-sm text-slate-600">
-                Lifespan by material and simple maintenance tips for Alabama weather.
-              </p>
-              <a
-                href="blog-detail.html"
-                class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
-                >Read more →</a
-              >
-            </div>
-          </article>
-
-          <article
-            class="card-hover flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
-          >
-            <a href="blog-detail.html" class="block">
-              <div class="ph-img aspect-[16/10]" data-label="Blog image"></div>
-            </a>
-            <div class="flex flex-1 flex-col p-5">
-              <time class="text-xs font-medium uppercase tracking-wide text-slate-500"
-                >Apr 10, 2023</time
-              >
-              <h2 class="mt-2 text-lg font-bold text-brand">
-                <a href="blog-detail.html" class="hover:text-accent"
-                  >Do You Need a Permit for a Fence in Alabama?</a
-                >
-              </h2>
-              <p class="mt-2 flex-1 text-sm text-slate-600">
-                General guidance on permits and HOAs — always check local rules.
-              </p>
-              <a
-                href="blog-detail.html"
-                class="mt-4 text-sm font-semibold text-accent hover:text-accent-hover"
-                >Read more →</a
-              >
-            </div>
-          </article>
+          {% for post in grid_posts %}
+            {% include "includes/blog_post_card.html" %}
+          {% endfor %}
         </div>
+        {% elif not featured_post %}
+        <div
+          class="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center"
+        >
+          <p class="text-lg font-bold text-brand">No posts yet</p>
+          <p class="mt-2 text-sm text-slate-600">
+            Publish posts in admin under <strong>Blog → Posts</strong>.
+          </p>
+        </div>
+        {% endif %}
 
-        <!-- Simple pagination placeholder -->
+        {% if page_obj and page_obj.paginator.num_pages > 1 %}
         <nav
           class="mt-12 flex flex-wrap items-center justify-center gap-2"
           aria-label="Blog pagination"
         >
+          {% if page_obj.has_previous %}
+          <a
+            href="?page={{ page_obj.previous_page_number }}{% if active_category %}&category={{ active_category }}{% endif %}"
+            class="rounded-lg border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand/30"
+            >Previous</a
+          >
+          {% else %}
           <span
             class="rounded-lg border border-stone-200 bg-stone-100 px-4 py-2 text-sm font-semibold text-slate-400"
             >Previous</span
           >
-          <span
-            class="rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white"
-            aria-current="page"
-            >1</span
-          >
+          {% endif %}
+
+          {% for num in page_obj.paginator.page_range %}
+            {% if num == page_obj.number %}
+            <span
+              class="rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white"
+              aria-current="page"
+              >{{ num }}</span
+            >
+            {% elif num == 1 or num == page_obj.paginator.num_pages or num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+            <a
+              href="?page={{ num }}{% if active_category %}&category={{ active_category }}{% endif %}"
+              class="rounded-lg border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand/30"
+              >{{ num }}</a
+            >
+            {% endif %}
+          {% endfor %}
+
+          {% if page_obj.has_next %}
           <a
-            href="blog.html"
-            class="rounded-lg border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand/30"
-            >2</a
-          >
-          <a
-            href="blog.html"
+            href="?page={{ page_obj.next_page_number }}{% if active_category %}&category={{ active_category }}{% endif %}"
             class="rounded-lg border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand/30"
             >Next</a
           >
+          {% else %}
+          <span
+            class="rounded-lg border border-stone-200 bg-stone-100 px-4 py-2 text-sm font-semibold text-slate-400"
+            >Next</span
+          >
+          {% endif %}
         </nav>
+        {% endif %}
       </section>
 
-      <!-- CTA -->
       <section class="bg-accent">
         <div
           class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:flex-row sm:items-center"
@@ -287,14 +189,14 @@
           </div>
           <div class="flex flex-wrap gap-3">
             <a
-              href="contact.html"
+              href="{% url 'static_page:contact' %}"
               class="rounded-lg bg-white px-5 py-3 text-sm font-bold text-accent hover:bg-stone-100"
               >Free Estimate</a
             >
             <a
-              href="tel:+12055550199"
+              href="{{ contact.tel_href }}"
               class="rounded-lg border-2 border-white px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
-              >(205) 555-0199</a
+              >{{ contact.phone }}</a
             >
           </div>
         </div>

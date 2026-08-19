@@ -1,0 +1,70 @@
+{% comment %}
+  Full-width service type block for /services/.
+  Expects: service, reverse (boolean, image on the right when true)
+{% endcomment %}
+<article id="{{ service.slug }}" class="svc-type">
+  <div class="svc-type__grid{% if reverse %} svc-type__grid--reverse{% endif %}">
+    <a href="{{ service.get_absolute_url }}" class="svc-type__media" tabindex="-1" aria-hidden="true">
+      {% if service.image %}
+      <img
+        src="{{ service.image.url }}"
+        alt=""
+        class="svc-type__img"
+        loading="lazy"
+      />
+      {% else %}
+      <div class="ph-img svc-type__img" data-label="{{ service.name }}"></div>
+      {% endif %}
+    </a>
+    <div class="svc-type__copy">
+      <div class="flex flex-wrap items-center gap-2">
+        {% if service.category %}
+        <p class="text-sm font-semibold uppercase tracking-wide text-accent">
+          {{ service.category.name }}
+        </p>
+        {% endif %}
+        {% if service.badge %}
+        <span
+          class="rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-accent"
+          >{{ service.badge }}</span
+        >
+        {% endif %}
+      </div>
+      <h3 class="mt-1 text-2xl font-extrabold tracking-tight text-brand sm:text-3xl">
+        {{ service.name }}
+      </h3>
+      {% for para in service.get_overview_paragraphs %}
+      <p class="mt-3 text-[0.95rem] leading-relaxed text-slate-600">{{ para }}</p>
+      {% endfor %}
+      {% if service.best_for %}
+      <p class="mt-4 text-sm text-slate-700">
+        <span class="font-bold uppercase tracking-wide text-slate-500">Best for</span>
+        <span class="mt-1 block">{{ service.best_for }}</span>
+      </p>
+      {% endif %}
+      {% with features=service.get_features_list %}
+      {% if features %}
+      <ul class="mt-4 flex flex-wrap gap-1.5">
+        {% for tag in features %}
+        <li class="rounded-md bg-brand-light px-2.5 py-1 text-[11px] font-semibold text-brand">
+          {{ tag }}
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% endwith %}
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href="{{ service.get_absolute_url }}"
+          class="rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-white transition hover:bg-accent-hover"
+          >Learn more</a
+        >
+        <a
+          href="#services-estimate"
+          class="rounded-lg border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-brand transition hover:border-brand/40 hover:bg-stone-50"
+          >Request estimate</a
+        >
+      </div>
+    </div>
+  </div>
+</article>

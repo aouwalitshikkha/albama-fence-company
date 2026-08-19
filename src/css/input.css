@@ -1,13 +1,14 @@
 /*
   Tailwind CLI source — build to css/main.css
-  npm run build:css  |  npm run watch:css
+  npm run build  |  npm run build:css  |  npm run watch:css
 */
 
 @import "tailwindcss";
 
-/* Scan static site HTML + JS only (not fence-site-django) */
+/* Scan static HTML, JS, and Django templates for utility classes */
 @source "../../*.html";
 @source "../../js/**/*.js";
+@source "../../fence-site-django/templates/**/*.html";
 
 @theme {
   --color-brand: #1b4332;

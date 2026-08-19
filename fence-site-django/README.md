@@ -1,6 +1,6 @@
 # Fence Site Django
 
-Django backend for **Alabama Fence Company** — project `config`, app `blog`.
+Django backend for **Alabama Fence Company** — project `config`, apps `blog` + `static_page`.
 
 ## Setup
 
@@ -9,26 +9,36 @@ cd fence-site-django
 .\venv\Scripts\Activate.ps1
 python manage.py migrate
 python manage.py createsuperuser
+python manage.py seed_blog
+python manage.py seed_faqs
 python manage.py runserver
 ```
 
-- Blog list API-style route: `/blog/` (views ready; add templates when designing)
-- Blog detail: `/blog/<slug>/`
-- Admin: `/admin/`
+| URL | Purpose |
+|-----|---------|
+| `/` | Marketing home (latest posts teaser) |
+| `/blog/` | Blog list (filter `?category=slug`, paginated) |
+| `/blog/<slug>/` | Blog post detail |
+| `/admin/` | Manage posts, FAQs, site settings, leads |
 
 ## Apps
 
 | Package | Role |
 |---------|------|
 | `config` | Project settings, root URLs |
-| `blog` | Post/Category models, list + detail views |
+| `blog` | Category/Post models, list + detail |
+| `services` | Service model, `/services/` list + detail |
+| `locations` | Location model, `/service-areas/` list + detail |
+| `projects` | Project (gallery) model, `/gallery/` |
+| `static_page` | Home/about/contact/FAQ, estimate form, site settings |
 
-## Models
+## Blog models
 
-- **Category** — name, slug, description, meta_title, meta_description  
-- **Post** — title, slug, body (`ckeditor.fields.RichTextField`), image, status, learn_points, SEO, `created_at` / `updated_at`  
-- Author is hardcoded in the frontend when you add templates  
+- **Category** — name, slug, description, SEO  
+- **Post** — title, slug, body (CKEditor), image, status, learn_points, SEO, timestamps  
+- Author is hardcoded as “Alabama Fence Company” in templates  
 - Read time is calculated from body word count (~200 wpm)  
+- Excerpt is derived from body (or meta description for SEO)
 
 Publish posts in admin with status **Published**.
 
