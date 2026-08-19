@@ -8,8 +8,11 @@
     <img
       src="{{ service.image.url }}"
       alt=""
+      width="640"
+      height="400"
       class="aspect-[16/10] w-full object-cover transition duration-300 hover:scale-[1.02]"
       loading="lazy"
+      decoding="async"
     />
     {% else %}
     <div class="ph-img aspect-[16/10]" data-label="{{ service.name }}"></div>

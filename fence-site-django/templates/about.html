@@ -233,8 +233,11 @@
             <img
               src="{{ member.image.url }}"
               alt="{{ member.name }}"
+              width="640"
+              height="480"
               class="aspect-[4/3] w-full object-cover"
               loading="lazy"
+              decoding="async"
             />
             {% else %}
             <div class="ph-img aspect-[4/3]" data-label="{{ member.name }}"></div>

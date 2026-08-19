@@ -11,8 +11,11 @@
   <img
     src="{{ item.image.url }}"
     alt="{{ item.title }}"
+    width="800"
+    height="600"
     class="aspect-[4/3] w-full object-cover"
     loading="lazy"
+    decoding="async"
   />
   {% else %}
   <div class="ph-img aspect-[4/3]" data-label="{{ item.title }}"></div>

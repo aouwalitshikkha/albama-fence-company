@@ -86,8 +86,11 @@
             <img
               src="{{ service.image.url }}"
               alt="{{ service.name }}"
+              width="640"
+              height="160"
               class="mb-4 h-40 w-full rounded-xl object-cover"
               loading="lazy"
+              decoding="async"
             />
             {% else %}
             <div class="ph-img mb-4 h-40 rounded-xl" data-label="{{ service.name }}"></div>
@@ -146,8 +149,11 @@
             <img
               src="{{ item.image.url }}"
               alt="{{ item.title }}"
+              width="800"
+              height="600"
               class="aspect-[4/3] w-full rounded-xl object-cover"
               loading="lazy"
+              decoding="async"
             />
             {% else %}
             <div class="ph-img aspect-[4/3] rounded-xl" data-label="{{ item.title }}"></div>

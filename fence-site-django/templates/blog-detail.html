@@ -65,7 +65,11 @@
                 <img
                   src="{{ post.image.url }}"
                   alt="{{ post.title }}"
+                  width="960"
+                  height="540"
                   class="w-full object-cover"
+                  fetchpriority="high"
+                  decoding="async"
                 />
               </div>
               {% endif %}

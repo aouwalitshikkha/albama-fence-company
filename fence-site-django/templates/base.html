@@ -40,17 +40,23 @@
 
     {% block seo_head %}{% endblock %}
 
-    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="//fonts.gstatic.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
+    <link
+      rel="preload"
+      href="{% static 'fonts/inter-latin-400-normal.woff2' %}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="{% static 'fonts/inter-latin-700-normal.woff2' %}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="{% static 'css/main.css' %}" as="style" />
     <link rel="stylesheet" href="{% static 'css/main.css' %}" />
     <link rel="stylesheet" href="{% static 'css/site.css' %}" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body class="bg-stone-50 text-slate-900 antialiased">
     <a href="#main-content" class="skip-link">Skip to content</a>
@@ -70,7 +76,7 @@
       </div>
     </div>
 
-    <header class="sticky top-0 z-50 border-b border-stone-200 bg-white/95 shadow-sm backdrop-blur">
+    <header class="sticky top-0 z-50 border-b border-stone-200 bg-white shadow-sm">
       <div
         class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3"
       >
@@ -212,7 +218,7 @@
         </div>
       </div>
       <div class="border-t border-white/10 py-4 text-center text-xs text-white/50">
-        © <span id="year"></span> Alabama Fence Company. All rights reserved.
+        © {% now "Y" %} Alabama Fence Company. All rights reserved.
       </div>
     </footer>
 
@@ -232,7 +238,7 @@
       >
     </div>
 
-    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/main.js' %}" defer></script>
     {% block extra_js %}{% endblock %}
   </body>
 </html>

@@ -9,8 +9,11 @@
       <img
         src="{{ service.image.url }}"
         alt=""
+        width="880"
+        height="352"
         class="svc-type__img"
         loading="lazy"
+        decoding="async"
       />
       {% else %}
       <div class="ph-img svc-type__img" data-label="{{ service.name }}"></div>

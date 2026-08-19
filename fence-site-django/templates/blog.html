@@ -75,7 +75,11 @@
             <img
               src="{{ featured_post.image.url }}"
               alt="{{ featured_post.title }}"
+              width="800"
+              height="500"
               class="min-h-56 w-full object-cover lg:h-full lg:min-h-[20rem]"
+              fetchpriority="high"
+              decoding="async"
             />
             {% else %}
             <div

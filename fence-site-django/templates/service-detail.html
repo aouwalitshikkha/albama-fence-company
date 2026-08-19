@@ -77,7 +77,11 @@
           <img
             src="{{ service.image.url }}"
             alt="{{ service.name }}"
+            width="1200"
+            height="448"
             class="max-h-[28rem] w-full rounded-2xl object-cover"
+            fetchpriority="high"
+            decoding="async"
           />
         </div>
       </section>
