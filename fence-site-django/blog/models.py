@@ -51,6 +51,9 @@ class Category(models.Model):
     class Meta:
         verbose_name_plural = "categories"
         ordering = ["name"]
+        indexes = [
+            models.Index(fields=["name"], name="blog_cat_name_idx"),
+        ]
 
     def __str__(self):
         return self.name
@@ -136,7 +139,11 @@ class Post(models.Model):
     class Meta:
         ordering = ["-created_at"]
         indexes = [
-            models.Index(fields=["status", "-created_at"]),
+            models.Index(fields=["status", "-created_at"], name="blog_post_status_created_idx"),
+            models.Index(
+                fields=["status", "category", "-created_at"],
+                name="blog_post_status_cat_idx",
+            ),
         ]
 
     def __str__(self):
@@ -181,6 +188,13 @@ class Post(models.Model):
 
     def get_excerpt(self, max_length=160):
         """Plain-text excerpt for cards and meta description."""
+        if self.meta_description:
+            text = self.meta_description.strip()
+            if len(text) <= max_length:
+                return text
+            return text[: max_length - 3].rstrip() + "..."
+        if "body" in self.get_deferred_fields():
+            return ""
         text = strip_tags(self.body or "")
         text = re.sub(r"\s+", " ", text).strip()
         if len(text) <= max_length:

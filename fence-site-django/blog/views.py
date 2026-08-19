@@ -1,5 +1,7 @@
+from django.utils.decorators import method_decorator
 from django.views.generic import DetailView, ListView
 
+from static_page.http_cache import cache_anonymous_get
 from static_page.views import EstimateFormMixin
 
 from .models import Category, Post
@@ -7,9 +9,14 @@ from .models import Category, Post
 
 def published_posts_qs():
     """Published posts only, newest first."""
-    return Post.objects.filter(status=Post.Status.PUBLISHED).select_related("category")
+    return (
+        Post.objects.filter(status=Post.Status.PUBLISHED)
+        .select_related("category")
+        .defer("learn_points")
+    )
 
 
+@method_decorator(cache_anonymous_get(60), name="dispatch")
 class BlogHomeView(EstimateFormMixin, ListView):
     """
     Blog listing — /blog/
@@ -26,7 +33,7 @@ class BlogHomeView(EstimateFormMixin, ListView):
     estimate_form_prefix = "blog"
 
     def get_queryset(self):
-        qs = published_posts_qs()
+        qs = published_posts_qs().defer("body")
         category_slug = self.request.GET.get("category")
         if category_slug:
             qs = qs.filter(category__slug=category_slug)
@@ -39,7 +46,7 @@ class BlogHomeView(EstimateFormMixin, ListView):
         is_first_page = page_obj is None or page_obj.number == 1
         active = self.request.GET.get("category", "")
 
-        context["categories"] = Category.objects.all()
+        context["categories"] = Category.objects.only("id", "name", "slug").order_by("name")
         context["active_category"] = active
         context["page_title"] = "Fence Tips & Blog"
 
@@ -54,6 +61,7 @@ class BlogHomeView(EstimateFormMixin, ListView):
         return context
 
 
+@method_decorator(cache_anonymous_get(180), name="dispatch")
 class BlogDetailView(DetailView):
     """Single post — /blog/<slug>/"""
 
@@ -73,11 +81,8 @@ class BlogDetailView(DetailView):
         context = super().get_context_data(**kwargs)
         post = self.object
         context["learn_points"] = post.get_learn_points_list()
-        context["related_posts"] = (
-            published_posts_qs()
-            .exclude(pk=post.pk)
-            .filter(category=post.category)[:3]
-            if post.category_id
-            else published_posts_qs().exclude(pk=post.pk)[:3]
-        )
+        related = published_posts_qs().defer("body", "learn_points").exclude(pk=post.pk)
+        if post.category_id:
+            related = related.filter(category_id=post.category_id)
+        context["related_posts"] = related[:3]
         return context

@@ -1,4 +1,8 @@
+from django.core.cache import cache
 from django.db import models
+
+SITE_SETTINGS_CACHE_KEY = "site_settings_solo"
+ABOUT_PAGE_CACHE_KEY = "about_page_solo"
 
 
 class EstimateRequest(models.Model):
@@ -49,6 +53,10 @@ class EstimateRequest(models.Model):
         ordering = ["-created_at"]
         verbose_name = "estimate request"
         verbose_name_plural = "estimate requests"
+        indexes = [
+            models.Index(fields=["-created_at"], name="est_created_idx"),
+            models.Index(fields=["service", "-created_at"], name="est_svc_created_idx"),
+        ]
 
     def __str__(self):
         return f"{self.name} — {self.phone} ({self.created_at:%Y-%m-%d})"
@@ -91,6 +99,9 @@ class FAQ(models.Model):
         ordering = ["sort_order", "id"]
         verbose_name = "FAQ"
         verbose_name_plural = "FAQs"
+        indexes = [
+            models.Index(fields=["is_published", "sort_order"], name="faq_pub_sort_idx"),
+        ]
 
     def __str__(self):
         return self.question
@@ -210,6 +221,7 @@ class SiteSettings(models.Model):
             if digits:
                 self.phone_tel = f"+{digits}"
         super().save(*args, **kwargs)
+        cache.delete(SITE_SETTINGS_CACHE_KEY)
 
     def delete(self, *args, **kwargs):
         # Singleton — do not delete
@@ -218,6 +230,9 @@ class SiteSettings(models.Model):
     @classmethod
     def get_solo(cls):
         """Return the single SiteSettings row, creating defaults if needed."""
+        cached = cache.get(SITE_SETTINGS_CACHE_KEY)
+        if cached is not None:
+            return cached
         obj, _ = cls.objects.get_or_create(
             pk=1,
             defaults={
@@ -240,6 +255,7 @@ class SiteSettings(models.Model):
                 "stat_warranty_label": "Workmanship warranty",
             },
         )
+        cache.set(SITE_SETTINGS_CACHE_KEY, obj, 300)
         return obj
 
     @property
@@ -327,6 +343,12 @@ class Testimonial(models.Model):
 
     class Meta:
         ordering = ["sort_order", "-created_at"]
+        indexes = [
+            models.Index(
+                fields=["is_published", "sort_order"],
+                name="testimonial_pub_sort_idx",
+            ),
+        ]
 
     def __str__(self):
         return f"{self.author_name} — {self.quote[:40]}"
@@ -371,6 +393,9 @@ class WhyChooseUs(models.Model):
         ordering = ["sort_order", "id"]
         verbose_name = "why choose us item"
         verbose_name_plural = "why choose us items"
+        indexes = [
+            models.Index(fields=["is_published", "sort_order"], name="whyus_pub_sort_idx"),
+        ]
 
     def __str__(self):
         return self.title
@@ -400,6 +425,12 @@ class ProcessStep(models.Model):
         ordering = ["step_number", "id"]
         verbose_name = "process step"
         verbose_name_plural = "process steps"
+        indexes = [
+            models.Index(
+                fields=["is_published", "step_number"],
+                name="process_pub_num_idx",
+            ),
+        ]
 
     def __str__(self):
         return f"{self.step_number}. {self.title}"
@@ -442,6 +473,9 @@ class TeamMember(models.Model):
         ordering = ["sort_order", "id"]
         verbose_name = "team member"
         verbose_name_plural = "team members"
+        indexes = [
+            models.Index(fields=["is_published", "sort_order"], name="team_pub_sort_idx"),
+        ]
 
     def __str__(self):
         return f"{self.name} ({self.role})"
@@ -501,11 +535,16 @@ class AboutPage(models.Model):
     def save(self, *args, **kwargs):
         self.pk = 1
         super().save(*args, **kwargs)
+        cache.delete(ABOUT_PAGE_CACHE_KEY)
 
     def delete(self, *args, **kwargs):
         pass
 
     @classmethod
     def get_solo(cls):
+        cached = cache.get(ABOUT_PAGE_CACHE_KEY)
+        if cached is not None:
+            return cached
         obj, _ = cls.objects.get_or_create(pk=1)
+        cache.set(ABOUT_PAGE_CACHE_KEY, obj, 300)
         return obj

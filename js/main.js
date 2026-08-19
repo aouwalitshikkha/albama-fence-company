@@ -2,6 +2,16 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  // Cached pages share HTML; keep CSRF tokens in sync with this browser's cookie.
+  (function syncCsrfTokens() {
+    const match = document.cookie.match(/(?:^|; )csrftoken=([^;]+)/);
+    if (!match) return;
+    const token = decodeURIComponent(match[1]);
+    document.querySelectorAll("input[name=csrfmiddlewaretoken]").forEach(function (el) {
+      el.value = token;
+    });
+  })();
+
   // Mobile navigation
   const toggle = document.getElementById("nav-toggle");
   const menu = document.getElementById("mobile-menu");

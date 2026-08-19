@@ -1,29 +1,32 @@
+from django.utils.decorators import method_decorator
 from django.views.generic import DetailView, TemplateView
 
 from services.models import Service
+from static_page.http_cache import cache_anonymous_get
 from static_page.views import EstimateFormMixin
 
 from .models import Location
 
 
 def published_locations():
-    return Location.objects.filter(is_published=True)
+    return Location.objects.filter(is_published=True).defer("body")
 
 
+@method_decorator(cache_anonymous_get(120), name="dispatch")
 class LocationListView(EstimateFormMixin, TemplateView):
     template_name = "service-areas.html"
     estimate_form_prefix = "areas"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        areas = published_locations()
-        context["featured_areas"] = areas.filter(is_featured=True)
-        context["other_areas"] = areas.filter(is_featured=False)
+        areas = list(published_locations())
+        context["featured_areas"] = [area for area in areas if area.is_featured]
         context["all_areas"] = areas
-        context["areas_count"] = areas.count()
+        context["areas_count"] = len(areas)
         return context
 
 
+@method_decorator(cache_anonymous_get(180), name="dispatch")
 class LocationDetailView(EstimateFormMixin, DetailView):
     model = Location
     template_name = "service-area-detail.html"
@@ -44,10 +47,13 @@ class LocationDetailView(EstimateFormMixin, DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["nearby_areas"] = published_locations().exclude(pk=self.object.pk)[:8]
+        context["nearby_areas"] = Location.objects.filter(
+            is_published=True
+        ).exclude(pk=self.object.pk).only("id", "name", "slug", "state", "sort_order")[:8]
         context["area_services"] = (
             Service.objects.filter(is_published=True)
             .select_related("category")
+            .defer("body", "overview", "best_for_items")
             .order_by("category__sort_order", "sort_order")[:9]
         )
         return context

@@ -67,6 +67,13 @@ class Location(models.Model):
         ordering = ["sort_order", "name"]
         verbose_name = "location"
         verbose_name_plural = "locations"
+        indexes = [
+            models.Index(
+                fields=["is_published", "is_featured", "sort_order"],
+                name="loc_pub_feat_sort_idx",
+            ),
+            models.Index(fields=["is_published", "sort_order"], name="loc_pub_sort_idx"),
+        ]
 
     def __str__(self):
         return f"{self.name}, {self.state}"

@@ -1,20 +1,34 @@
 from django.db.models import Prefetch
 from django.http import Http404
+from django.utils.decorators import method_decorator
 from django.views import View
 from django.views.generic import DetailView, TemplateView
 
+from static_page.http_cache import cache_anonymous_get
 from static_page.views import EstimateFormMixin
 
 from .models import Service, ServiceCategory, ServiceFAQ, ServicesPage
 
 
 def published_services():
-    return Service.objects.filter(is_published=True).select_related("category")
+    return (
+        Service.objects.filter(is_published=True)
+        .select_related("category")
+        .defer("body", "best_for_items")
+    )
 
 
 def published_categories():
     return ServiceCategory.objects.filter(is_published=True).prefetch_related(
-        "services"
+        Prefetch(
+            "services",
+            queryset=(
+                Service.objects.filter(is_published=True)
+                .select_related("category")
+                .defer("body", "best_for_items")
+            ),
+            to_attr="published_service_list",
+        )
     )
 
 
@@ -25,22 +39,19 @@ def _category_list_context(active_slug=""):
         categories = categories.filter(slug=active_slug)
     category_blocks = []
     for cat in categories:
-        services = cat.services.filter(is_published=True)
-        if services.exists() or active_slug:
+        services = getattr(cat, "published_service_list", None)
+        if services is None:
+            services = list(cat.services.filter(is_published=True))
+        if services or active_slug:
             category_blocks.append({"category": cat, "services": services})
     return {
         "category_blocks": category_blocks,
-        "all_categories": published_categories(),
         "active_category": active_slug,
         "services_page": ServicesPage.get_solo(),
-        "services": (
-            published_services().filter(category__slug=active_slug)
-            if active_slug
-            else published_services()
-        ),
     }
 
 
+@method_decorator(cache_anonymous_get(120), name="dispatch")
 class ServiceListView(EstimateFormMixin, TemplateView):
     """/services/ — all parent categories with their child services."""
 
@@ -53,6 +64,7 @@ class ServiceListView(EstimateFormMixin, TemplateView):
         return context
 
 
+@method_decorator(cache_anonymous_get(120), name="dispatch")
 class ServiceCategoryDetailView(EstimateFormMixin, TemplateView):
     """/services/<category-slug>/ — one parent category and its services."""
 
@@ -62,12 +74,13 @@ class ServiceCategoryDetailView(EstimateFormMixin, TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         slug = self.kwargs["slug"]
-        if not ServiceCategory.objects.filter(is_published=True, slug=slug).exists():
+        if not ServiceCategory.objects.filter(is_published=True, slug=slug).only("id").exists():
             raise Http404("No service category matches the given query.")
         context.update(_category_list_context(active_slug=slug))
         return context
 
 
+@method_decorator(cache_anonymous_get(180), name="dispatch")
 class ServiceDetailView(EstimateFormMixin, DetailView):
     """/services/<service-slug>/ — single service detail (body content on this page)."""
 
@@ -109,11 +122,12 @@ class ServiceDetailView(EstimateFormMixin, DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         service = self.object
-        related = list(
+        related_qs = (
             published_services()
-            .filter(category=service.category)
-            .exclude(pk=service.pk)[:3]
+            .filter(category_id=service.category_id)
+            .exclude(pk=service.pk)
         )
+        related = list(related_qs[:3])
         if len(related) < 3:
             extra = list(
                 published_services()
@@ -126,6 +140,7 @@ class ServiceDetailView(EstimateFormMixin, DetailView):
         return context
 
 
+@method_decorator(cache_anonymous_get(180), name="dispatch")
 class ServiceSlugView(View):
     """
     Shared /services/<slug>/ route:
@@ -138,13 +153,13 @@ class ServiceSlugView(View):
         slug = kwargs.get("slug", "")
         staff = request.user.is_staff
 
-        cat_qs = ServiceCategory.objects.filter(slug=slug)
+        cat_qs = ServiceCategory.objects.filter(slug=slug).only("id")
         if not staff:
             cat_qs = cat_qs.filter(is_published=True)
         if cat_qs.exists():
             return ServiceCategoryDetailView.as_view()(request, *args, **kwargs)
 
-        svc_qs = Service.objects.filter(slug=slug)
+        svc_qs = Service.objects.filter(slug=slug).only("id")
         if not staff:
             svc_qs = svc_qs.filter(is_published=True)
         if svc_qs.exists():

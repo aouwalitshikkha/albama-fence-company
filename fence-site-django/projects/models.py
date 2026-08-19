@@ -42,6 +42,13 @@ class Project(models.Model):
         ordering = ["sort_order", "-created_at"]
         verbose_name = "project"
         verbose_name_plural = "projects"
+        indexes = [
+            models.Index(
+                fields=["is_published", "show_on_home", "sort_order"],
+                name="proj_pub_home_sort_idx",
+            ),
+            models.Index(fields=["is_published", "sort_order"], name="proj_pub_sort_idx"),
+        ]
 
     def __str__(self):
         return self.title

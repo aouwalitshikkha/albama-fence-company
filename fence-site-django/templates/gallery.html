@@ -55,6 +55,48 @@
           </p>
           {% endfor %}
         </div>
+        {% if page_obj and page_obj.paginator.num_pages > 1 %}
+        <nav
+          class="mt-12 flex flex-wrap items-center justify-center gap-2"
+          aria-label="Gallery pagination"
+        >
+          {% if page_obj.has_previous %}
+          <a
+            href="?page={{ page_obj.previous_page_number }}"
+            class="rounded-lg border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand/30"
+            >Previous</a
+          >
+          {% else %}
+          <span
+            class="rounded-lg border border-stone-200 bg-stone-100 px-4 py-2 text-sm font-semibold text-slate-400"
+            >Previous</span
+          >
+          {% endif %}
+          {% for num in page_obj.paginator.page_range %}
+            {% if num == page_obj.number %}
+            <span class="rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white" aria-current="page">{{ num }}</span>
+            {% elif num == 1 or num == page_obj.paginator.num_pages or num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+            <a
+              href="?page={{ num }}"
+              class="rounded-lg border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand/30"
+              >{{ num }}</a
+            >
+            {% endif %}
+          {% endfor %}
+          {% if page_obj.has_next %}
+          <a
+            href="?page={{ page_obj.next_page_number }}"
+            class="rounded-lg border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-brand/30"
+            >Next</a
+          >
+          {% else %}
+          <span
+            class="rounded-lg border border-stone-200 bg-stone-100 px-4 py-2 text-sm font-semibold text-slate-400"
+            >Next</span
+          >
+          {% endif %}
+        </nav>
+        {% endif %}
       </section>
 
       <div

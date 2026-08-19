@@ -1,7 +1,10 @@
 from ckeditor.fields import RichTextField
+from django.core.cache import cache
 from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
+
+SERVICES_PAGE_CACHE_KEY = "services_page_solo"
 
 
 class ServicesPage(models.Model):
@@ -45,13 +48,18 @@ class ServicesPage(models.Model):
     def save(self, *args, **kwargs):
         self.pk = 1
         super().save(*args, **kwargs)
+        cache.delete(SERVICES_PAGE_CACHE_KEY)
 
     def delete(self, *args, **kwargs):
         pass
 
     @classmethod
     def get_solo(cls):
+        cached = cache.get(SERVICES_PAGE_CACHE_KEY)
+        if cached is not None:
+            return cached
         obj, _ = cls.objects.get_or_create(pk=1)
+        cache.set(SERVICES_PAGE_CACHE_KEY, obj, 300)
         return obj
 
     def intro_paragraphs(self):
@@ -104,6 +112,12 @@ class ServiceCategory(models.Model):
         ordering = ["sort_order", "name"]
         verbose_name = "service category"
         verbose_name_plural = "service categories"
+        indexes = [
+            models.Index(
+                fields=["is_published", "sort_order"],
+                name="svc_cat_pub_sort_idx",
+            ),
+        ]
 
     def __str__(self):
         return self.name
@@ -214,6 +228,16 @@ class Service(models.Model):
 
     class Meta:
         ordering = ["category__sort_order", "sort_order", "name"]
+        indexes = [
+            models.Index(
+                fields=["is_published", "show_on_home", "sort_order"],
+                name="svc_pub_home_sort_idx",
+            ),
+            models.Index(
+                fields=["is_published", "category", "sort_order"],
+                name="svc_pub_cat_sort_idx",
+            ),
+        ]
 
     def __str__(self):
         return f"{self.name} ({self.category.name})"
@@ -275,6 +299,7 @@ class Service(models.Model):
                 service_links__service=self,
             )
             .select_related("category")
+            .defer("body", "learn_points")
             .order_by("service_links__sort_order", "-created_at")[:limit]
         )
         if selected:
@@ -282,7 +307,8 @@ class Service(models.Model):
         return list(
             Post.objects.filter(status=Post.Status.PUBLISHED)
             .select_related("category")
-            .order_by("?")[:limit]
+            .defer("body", "learn_points")
+            .order_by("-created_at")[:limit]
         )
 
 
@@ -362,6 +388,12 @@ class ServiceFAQ(models.Model):
         unique_together = [("service", "question")]
         verbose_name = "service FAQ"
         verbose_name_plural = "service FAQs"
+        indexes = [
+            models.Index(
+                fields=["service", "is_published", "sort_order"],
+                name="svc_faq_pub_sort_idx",
+            ),
+        ]
 
     def __str__(self):
         return f"{self.service.name}: {self.question}"
