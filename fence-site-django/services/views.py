@@ -64,25 +64,28 @@ class ServiceListView(EstimateFormMixin, TemplateView):
         return context
 
 
-@method_decorator(cache_anonymous_get(120), name="dispatch")
 class ServiceCategoryDetailView(EstimateFormMixin, TemplateView):
-    """/services/<category-slug>/ — one parent category and its services."""
+    """/services/<category-slug>/ — one parent category and its services.
+
+    Reached only through ``ServiceSlugView`` (which is the cached entry
+    point), so it does not apply its own page cache.
+    """
 
     template_name = "services.html"
     estimate_form_prefix = "services"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        slug = self.kwargs["slug"]
-        if not ServiceCategory.objects.filter(is_published=True, slug=slug).only("id").exists():
-            raise Http404("No service category matches the given query.")
-        context.update(_category_list_context(active_slug=slug))
+        context.update(_category_list_context(active_slug=self.kwargs["slug"]))
         return context
 
 
-@method_decorator(cache_anonymous_get(180), name="dispatch")
 class ServiceDetailView(EstimateFormMixin, DetailView):
-    """/services/<service-slug>/ — single service detail (body content on this page)."""
+    """/services/<service-slug>/ — single service detail (body content on this page).
+
+    Reached only through ``ServiceSlugView`` (which is the cached entry
+    point), so it does not apply its own page cache.
+    """
 
     model = Service
     template_name = "service-detail.html"
@@ -151,18 +154,12 @@ class ServiceSlugView(View):
 
     def dispatch(self, request, *args, **kwargs):
         slug = kwargs.get("slug", "")
-        staff = request.user.is_staff
+        published = {} if request.user.is_staff else {"is_published": True}
 
-        cat_qs = ServiceCategory.objects.filter(slug=slug).only("id")
-        if not staff:
-            cat_qs = cat_qs.filter(is_published=True)
-        if cat_qs.exists():
+        if ServiceCategory.objects.filter(slug=slug, **published).only("id").exists():
             return ServiceCategoryDetailView.as_view()(request, *args, **kwargs)
 
-        svc_qs = Service.objects.filter(slug=slug).only("id")
-        if not staff:
-            svc_qs = svc_qs.filter(is_published=True)
-        if svc_qs.exists():
+        if Service.objects.filter(slug=slug, **published).only("id").exists():
             return ServiceDetailView.as_view()(request, *args, **kwargs)
 
         raise Http404("No service or category matches the given query.")

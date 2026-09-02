@@ -7,11 +7,16 @@ from pathlib import Path
 # Project root (same level as manage.py)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = "django-insecure-s*a9kshjp1+2#p1nbmvwd11+rg(km4=t8h8@svtm^b+t^#o6k8"
+SECRET_KEY = "^ygln3bl+suqib6^$3e%-co^aslgdv7k$$(co)74zi+y!@3+r-"
 
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+ALLOWED_HOSTS = [
+    "alabamafencecompany.com",
+    "www.alabamafencecompany.com",
+    "localhost",
+    "127.0.0.1",
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -22,15 +27,19 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # Third-party
     "ckeditor",
+    "rest_framework",
+    "rest_framework.authtoken",
     # Local apps
     "blog",
     "services",
     "locations",
     "projects",
     "static_page",
+    "api",
 ]
 
 MIDDLEWARE = [
+    "django.middleware.gzip.GZipMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.http.ConditionalGetMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -68,8 +77,16 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": "fencinh2_alfencecompanydjango",
+        "USER": "fencinh2_comdjango",
+        "PASSWORD": "I[RxFKh=qT!Sk65t",
+        "HOST": "localhost",
+        "PORT": "3306",
+        "CONN_MAX_AGE": 60,
+        "OPTIONS": {
+            "charset": "utf8mb4",
+        },
     }
 }
 
@@ -79,6 +96,18 @@ CACHES = {
         "LOCATION": "fence-site",
         "TIMEOUT": 300,
     }
+}
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.TokenAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 50,
 }
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -108,6 +137,20 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# ---------------------------------------------------------------------------
+# HTTPS / production security
+# ---------------------------------------------------------------------------
+SECURE_SSL_REDIRECT = True
+SECURE_HSTS_SECONDS = 31536000
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_HSTS_PRELOAD = True
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+CSRF_TRUSTED_ORIGINS = [
+    "https://alabamafencecompany.com",
+    "https://www.alabamafencecompany.com",
+]
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 X_FRAME_OPTIONS = "DENY"
